@@ -6,24 +6,36 @@
   <title>Athenaeum — Quiz de Humanidades</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --surface-hover: #1f242e;
-      --border: #2a303c;
-      --text: #f3f4f6;
-      --text-muted: #9ca3af;
-      --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.14);
-      --green: #16a34a;
-      --green-bg: rgba(22, 163, 74, 0.22);
-      --green-border: #22c55e;
-      --red: #dc2626;
-      --red-bg: rgba(220, 38, 38, 0.22);
-      --red-border: #ef4444;
-      --radius: 16px;
+      /* Cores Principais: Cinza Claro e Cinza Escuro (Estética do Controle) */
+      --gray-light-bg: #D5D9E0;
+      --gray-light-surface: #E6E9EE;
+      --gray-light-elevated: #F1F3F6;
+      --gray-light-border: #B9C0CB;
+
+      --gray-dark-deep: #1E2126;
+      --gray-dark-surface: #2B2F37;
+      --gray-dark-elevated: #363B45;
+      --gray-dark-muted: #5A616E;
+
+      /* Cores Secundárias (Detalhes sutis dos botões do controle) */
+      --sec-teal: #4E9A90;
+      --sec-teal-dark: #3B7D74;
+      --sec-teal-soft: rgba(78, 154, 144, 0.16);
+
+      --sec-mauve: #A86F84;
+      --sec-mauve-dark: #8C576B;
+      --sec-mauve-soft: rgba(168, 111, 132, 0.16);
+
+      --sec-slate: #5C7691;
+      --sec-slate-soft: rgba(92, 118, 145, 0.15);
+
+      --shadow-shell: 0 14px 32px rgba(30, 33, 38, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      --shadow-btn: 0 4px 0 #AEB5C0, 0 8px 16px rgba(30, 33, 38, 0.10);
+      --shadow-dark-btn: 0 4px 0 #15171B, 0 8px 18px rgba(30, 33, 38, 0.22);
+      --radius: 18px;
     }
 
     * {
@@ -34,29 +46,31 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: var(--gray-light-bg);
+      color: var(--gray-dark-deep);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.06), transparent 40%),
-        radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.05), transparent 40%);
+        radial-gradient(circle at 12% 12%, rgba(255, 255, 255, 0.45), transparent 42%),
+        radial-gradient(circle at 88% 88%, rgba(43, 47, 55, 0.08), transparent 45%);
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* HEADER EM CINZA ESCURO */
     header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(15, 17, 21, 0.85);
-      backdrop-filter: blur(12px);
+      background: var(--gray-dark-surface);
+      border-bottom: 3px solid var(--gray-dark-deep);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+      box-shadow: 0 6px 20px rgba(30, 33, 38, 0.18);
     }
 
     .header-inner {
       max-width: 960px;
       margin: 0 auto;
-      padding: 16px 20px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -66,70 +80,67 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       cursor: pointer;
-      text-decoration: none;
-      color: var(--text);
+      user-select: none;
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--gray-light-surface);
+      border: 2px solid var(--gray-light-border);
+      box-shadow: 0 3px 0 var(--gray-dark-deep);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Cormorant Garamond', serif;
       font-size: 22px;
       font-weight: 700;
-      color: var(--gold);
+      color: var(--gray-dark-deep);
+      transition: transform 0.15s ease;
+    }
+
+    .brand:hover .brand-icon {
+      transform: translateY(-1px);
     }
 
     .brand-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      color: var(--gray-light-elevated);
     }
 
-    .global-stats {
+    .controller-dots {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 13px;
+      gap: 7px;
     }
 
-    .stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 600;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .ctrl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.35);
     }
 
-    .stat-pill.hits {
-      color: #4ade80;
-      border-color: rgba(74, 222, 128, 0.25);
-      background: rgba(22, 163, 74, 0.1);
-    }
+    .ctrl-dot.teal { background: var(--sec-teal); }
+    .ctrl-dot.mauve { background: var(--sec-mauve); }
+    .ctrl-dot.slate { background: var(--sec-slate); }
 
-    .stat-pill.misses {
-      color: #f87171;
-      border-color: rgba(248, 113, 113, 0.25);
-      background: rgba(220, 38, 38, 0.1);
-    }
-
+    /* MAIN */
     main {
       flex: 1;
       max-width: 960px;
       width: 100%;
       margin: 0 auto;
-      padding: 32px 20px 60px;
+      padding: 40px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .hero {
@@ -139,128 +150,162 @@
 
     .hero h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(32px, 5vw, 46px);
+      font-size: clamp(34px, 5vw, 48px);
       font-weight: 700;
-      color: #fff;
-      margin-bottom: 10px;
+      color: var(--gray-dark-deep);
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
     }
 
     .hero p {
-      color: var(--text-muted);
+      color: var(--gray-dark-muted);
       font-size: 15px;
-      max-width: 580px;
+      max-width: 520px;
       margin: 0 auto;
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
+    /* TELA INICIAL — BOTÕES COMPACTOS (APENAS SÍMBOLO + NOME) */
     .disciplines-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .disciplines-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+      }
     }
 
     .discipline-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px 22px;
+      background: var(--gray-light-elevated);
+      border: 2px solid var(--gray-light-border);
+      border-radius: 22px;
+      padding: 32px 24px;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: all 0.18s ease;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      text-align: left;
-      position: relative;
-      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      box-shadow: var(--shadow-btn);
+      user-select: none;
     }
 
     .discipline-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-      background: var(--surface-hover);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      transform: translateY(-3px);
+      background: #FFFFFF;
+      border-color: var(--gray-dark-surface);
     }
 
-    .card-emoji {
-      font-size: 32px;
-      margin-bottom: 16px;
-      display: inline-block;
+    .discipline-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #AEB5C0;
+    }
+
+    .card-symbol-pad {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: var(--gray-dark-surface);
+      border: 2px solid var(--gray-dark-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .discipline-card:hover .card-symbol-pad {
+      background: var(--gray-dark-deep);
+      transform: scale(1.05);
     }
 
     .discipline-card h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 700;
-      margin-bottom: 6px;
-      color: #fff;
+      color: var(--gray-dark-deep);
+      letter-spacing: 0.2px;
     }
 
-    .discipline-card p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 18px;
-    }
-
-    .card-meta {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Submenu Modes */
+    /* NAVEGAÇÃO SUPERIOR */
     .top-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .btn-back {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: var(--gray-dark-surface);
+      border: 1.5px solid var(--gray-dark-deep);
+      color: var(--gray-light-elevated);
       padding: 9px 16px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 500;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.18s ease;
+      box-shadow: 0 3px 0 var(--gray-dark-deep);
+      transition: all 0.15s ease;
     }
 
     .btn-back:hover {
-      border-color: var(--gold);
-      color: var(--gold);
+      background: var(--gray-dark-elevated);
+      transform: translateY(-1px);
     }
 
+    .btn-back:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .breadcrumb-pill {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-dark-surface);
+      background: var(--gray-light-elevated);
+      border: 1.5px solid var(--gray-light-border);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    /* SUBMENU DE MODOS */
     .modes-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
-      margin-top: 20px;
+      margin-top: 10px;
     }
 
     .mode-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--gray-light-elevated);
+      border: 2px solid var(--gray-light-border);
       border-radius: var(--radius);
       padding: 26px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
       text-align: left;
+      box-shadow: var(--shadow-btn);
     }
 
     .mode-card:hover {
-      border-color: var(--gold);
-      background: var(--surface-hover);
+      border-color: var(--gray-dark-surface);
+      background: #FFFFFF;
       transform: translateY(-3px);
     }
 
@@ -271,9 +316,9 @@
       text-transform: uppercase;
       letter-spacing: 0.8px;
       padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--gold-soft);
-      color: var(--gold);
+      border-radius: 7px;
+      background: var(--gray-dark-surface);
+      color: var(--gray-light-elevated);
       margin-bottom: 12px;
     }
 
@@ -281,43 +326,45 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 25px;
       margin-bottom: 8px;
-      color: #fff;
+      color: var(--gray-dark-deep);
     }
 
     .mode-card p {
       font-size: 13.5px;
-      color: var(--text-muted);
+      color: var(--gray-dark-muted);
       line-height: 1.5;
     }
 
-    /* Level Selector Bar */
+    /* BARRA DE NÍVEIS */
     .levels-bar {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
-      background: var(--surface);
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      background: var(--gray-light-elevated);
+      padding: 11px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--gray-light-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     .levels-label {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: var(--text-muted);
+      color: var(--gray-dark-muted);
       margin-right: 4px;
     }
 
     .level-btn {
       padding: 6px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
+      border-radius: 9px;
+      border: 1.5px solid var(--gray-light-border);
+      background: var(--gray-light-surface);
+      color: var(--gray-dark-surface);
+      font-family: inherit;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -325,28 +372,29 @@
     }
 
     .level-btn:hover {
-      border-color: var(--gold);
-      color: var(--text);
+      border-color: var(--gray-dark-surface);
+      background: #FFFFFF;
     }
 
     .level-btn.active {
-      background: var(--gold);
-      color: #0f1115;
-      border-color: var(--gold);
+      background: var(--gray-dark-surface);
+      color: var(--gray-light-elevated);
+      border-color: var(--gray-dark-deep);
     }
 
     .level-btn.completed:not(.active) {
-      border-color: rgba(34, 197, 94, 0.45);
-      color: #4ade80;
+      background: var(--sec-teal-soft);
+      border-color: var(--sec-teal);
+      color: var(--sec-teal-dark);
     }
 
-    /* Quiz Arena */
+    /* ARENA DO QUIZ */
     .quiz-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      background: var(--gray-light-elevated);
+      border: 2px solid var(--gray-light-border);
+      border-radius: 22px;
       padding: 28px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+      box-shadow: var(--shadow-shell);
     }
 
     .quiz-status {
@@ -355,25 +403,79 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      padding-bottom: 18px;
-      margin-bottom: 22px;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid var(--gray-light-border);
     }
 
     .quiz-progress-text {
       font-size: 14px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: var(--gray-dark-muted);
     }
 
     .quiz-progress-text span {
-      color: var(--gold);
+      color: var(--gray-dark-deep);
+    }
+
+    /* PLACAR ISOLADO DO QUIZ ATUAL */
+    .quiz-score-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: var(--gray-light-surface);
+      border: 1.5px solid var(--gray-light-border);
+    }
+
+    .stat-pill.hits {
+      color: var(--sec-teal-dark);
+      border-color: var(--sec-teal);
+      background: var(--sec-teal-soft);
+    }
+
+    .stat-pill.misses {
+      color: var(--sec-mauve-dark);
+      border-color: var(--sec-mauve);
+      background: var(--sec-mauve-soft);
+    }
+
+    .btn-reset-quiz {
+      background: var(--gray-light-surface);
+      border: 1.5px solid var(--gray-light-border);
+      color: var(--gray-dark-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .btn-reset-quiz:hover {
+      border-color: var(--gray-dark-surface);
+      color: var(--gray-dark-deep);
+      background: #FFFFFF;
     }
 
     .progress-track {
       width: 100%;
-      height: 5px;
-      background: #232834;
+      height: 7px;
+      background: var(--gray-light-bg);
+      border: 1px solid var(--gray-light-border);
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 24px;
@@ -381,30 +483,38 @@
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--gold), #f3d266);
+      background: linear-gradient(90deg, var(--gray-dark-surface), var(--sec-slate));
       width: 10%;
       transition: width 0.3s ease;
     }
 
     .prompt-tag {
       text-align: center;
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--gold);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    /* Image Frame */
+    .prompt-tag span {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray-light-elevated);
+      background: var(--gray-dark-surface);
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+
+    /* MOLDURA DE IMAGEM (CINZA ESCURO COMO TELA DO CONSOLE) */
     .image-stage {
       width: 100%;
-      max-width: 440px;
-      height: 320px;
+      max-width: 460px;
+      height: 330px;
       margin: 0 auto 24px;
-      border-radius: 14px;
-      background: #0b0d10;
-      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--gray-dark-deep);
+      border: 3px solid var(--gray-dark-surface);
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -420,18 +530,40 @@
       transition: opacity 0.25s ease;
     }
 
+    .img-tool-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(43, 47, 55, 0.85);
+      color: var(--gray-light-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: opacity 0.15s ease, background 0.15s ease;
+      z-index: 5;
+    }
+
+    .img-tool-btn:hover {
+      opacity: 1;
+      background: var(--gray-dark-surface);
+    }
+
     .artwork-caption {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(15, 17, 21, 0.92);
-      color: var(--gold);
+      background: rgba(30, 33, 38, 0.94);
+      color: var(--gray-light-elevated);
       font-size: 13px;
       font-weight: 600;
-      padding: 8px 12px;
+      padding: 9px 14px;
       text-align: center;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       opacity: 0;
       transition: opacity 0.2s ease;
     }
@@ -443,8 +575,8 @@
     .loader {
       width: 34px;
       height: 34px;
-      border: 3px solid rgba(212, 175, 55, 0.2);
-      border-top-color: var(--gold);
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      border-top-color: var(--sec-teal);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       position: absolute;
@@ -454,19 +586,19 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Quote & Question Boxes */
+    /* CITAÇÕES E PERGUNTAS */
     .quote-stage {
       max-width: 680px;
       margin: 0 auto 28px;
-      padding: 28px 32px;
-      background: rgba(255, 255, 255, 0.02);
-      border-left: 3px solid var(--gold);
-      border-radius: 0 14px 14px 0;
+      padding: 26px 30px;
+      background: var(--gray-light-surface);
+      border-left: 4px solid var(--gray-dark-surface);
+      border-radius: 6px 14px 14px 6px;
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(22px, 3.2vw, 29px);
+      font-size: clamp(22px, 3.2vw, 28px);
       font-style: italic;
       line-height: 1.45;
-      color: #f9fafb;
+      color: var(--gray-dark-deep);
       text-align: center;
     }
 
@@ -474,13 +606,13 @@
       max-width: 720px;
       margin: 0 auto 28px;
       font-size: clamp(18px, 2.5vw, 22px);
-      font-weight: 600;
-      line-height: 1.5;
+      font-weight: 700;
+      line-height: 1.48;
       text-align: center;
-      color: #fff;
+      color: var(--gray-dark-deep);
     }
 
-    /* Options Grid */
+    /* ALTERNATIVAS */
     .options-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -502,25 +634,28 @@
     }
 
     .option-btn {
-      background: #1c2029;
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      padding: 15px 18px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 500;
+      background: var(--gray-light-surface);
+      border: 1.5px solid var(--gray-light-border);
+      color: var(--gray-dark-deep);
+      padding: 14px 16px;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
       line-height: 1.4;
       cursor: pointer;
       text-align: left;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
       display: flex;
       align-items: center;
       gap: 12px;
+      box-shadow: 0 2px 0 #BCC2CC;
     }
 
     .option-btn:hover:not(:disabled) {
-      border-color: var(--gold);
-      background: #242936;
+      border-color: var(--gray-dark-surface);
+      background: #FFFFFF;
+      transform: translateY(-1px);
     }
 
     .option-btn:disabled {
@@ -531,53 +666,57 @@
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--gray-dark-surface);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 12px;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--gray-light-elevated);
       flex-shrink: 0;
     }
 
     .option-btn.correct {
-      background: var(--green-bg) !important;
-      border-color: var(--green-border) !important;
-      color: #fff !important;
+      background: var(--sec-teal-soft) !important;
+      border-color: var(--sec-teal) !important;
+      color: var(--gray-dark-deep) !important;
+      box-shadow: 0 2px 0 var(--sec-teal) !important;
     }
 
     .option-btn.correct .option-letter {
-      background: var(--green);
-      color: #fff;
+      background: var(--sec-teal);
+      color: #FFFFFF;
     }
 
     .option-btn.wrong {
-      background: var(--red-bg) !important;
-      border-color: var(--red-border) !important;
-      color: #fff !important;
+      background: var(--sec-mauve-soft) !important;
+      border-color: var(--sec-mauve) !important;
+      color: var(--gray-dark-deep) !important;
+      box-shadow: 0 2px 0 var(--sec-mauve) !important;
     }
 
     .option-btn.wrong .option-letter {
-      background: var(--red);
-      color: #fff;
+      background: var(--sec-mauve);
+      color: #FFFFFF;
     }
 
-    /* Summary View */
+    /* RESUMO DO NÍVEL */
     .summary-card {
       text-align: center;
       padding: 36px 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      max-width: 560px;
+      background: var(--gray-light-elevated);
+      border: 2px solid var(--gray-light-border);
+      border-radius: 22px;
+      max-width: 540px;
       margin: 0 auto;
+      box-shadow: var(--shadow-shell);
     }
 
     .summary-card h2 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 34px;
       margin-bottom: 8px;
+      color: var(--gray-dark-deep);
     }
 
     .summary-score {
@@ -590,24 +729,24 @@
     .summary-box {
       padding: 16px 24px;
       border-radius: 14px;
-      min-width: 120px;
+      min-width: 125px;
     }
 
     .summary-box.hits {
-      background: rgba(22, 163, 74, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #4ade80;
+      background: var(--sec-teal-soft);
+      border: 1.5px solid var(--sec-teal);
+      color: var(--sec-teal-dark);
     }
 
     .summary-box.misses {
-      background: rgba(220, 38, 38, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #f87171;
+      background: var(--sec-mauve-soft);
+      border: 1.5px solid var(--sec-mauve);
+      color: var(--sec-mauve-dark);
     }
 
     .summary-box .num {
       font-size: 32px;
-      font-weight: 700;
+      font-weight: 800;
       display: block;
     }
 
@@ -620,20 +759,77 @@
     }
 
     .btn-primary {
-      background: var(--gold);
-      color: #0f1115;
-      border: none;
-      padding: 12px 22px;
-      border-radius: 10px;
+      background: var(--gray-dark-surface);
+      color: var(--gray-light-elevated);
+      border: 1.5px solid var(--gray-dark-deep);
+      padding: 11px 22px;
+      border-radius: 11px;
+      font-family: inherit;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 3px 0 var(--gray-dark-deep);
+      transition: all 0.15s ease;
     }
 
     .btn-primary:hover {
-      opacity: 0.92;
+      background: var(--gray-dark-deep);
       transform: translateY(-1px);
+    }
+
+    /* MODAL SIMPLES PARA LINK OU UPLOAD DE IMAGEM */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 33, 38, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      background: var(--gray-light-elevated);
+      border: 2px solid var(--gray-dark-surface);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: var(--gray-dark-deep);
+    }
+
+    .modal-card p {
+      font-size: 13px;
+      color: var(--gray-dark-muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gray-light-border);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
     }
 
     .hidden {
@@ -649,79 +845,52 @@
         <div class="brand-icon">A</div>
         <div class="brand-title">Athenaeum</div>
       </div>
-      <div class="global-stats">
-        <div class="stat-pill hits" title="Total de acertos acumulados">✓ <span id="global-hits">0</span></div>
-        <div class="stat-pill misses" title="Total de erros acumulados">✕ <span id="global-misses">0</span></div>
+      <div class="controller-dots" aria-hidden="true">
+        <span class="ctrl-dot slate"></span>
+        <span class="ctrl-dot teal"></span>
+        <span class="ctrl-dot mauve"></span>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- TELA INICIAL -->
+    <!-- TELA INICIAL (SEM CONTADOR DE ERROS E APENAS SÍMBOLOS + NOMES) -->
     <section id="view-home">
       <div class="hero">
-        <h1>Acervo de Humanidades</h1>
-        <p>Escolha uma disciplina para testar seus conhecimentos em níveis progressivos de 10 perguntas.</p>
+        <h1>Athenaeum</h1>
+        <p>Selecione uma disciplina</p>
       </div>
       <div class="disciplines-grid">
-        <div class="discipline-card" onclick="openDiscipline('artes')">
-          <div>
-            <span class="card-emoji">🎨</span>
-            <h2>Artes</h2>
-            <p>Reconheça as 50 obras-primas mais célebres da história da pintura mundial.</p>
-          </div>
-          <div class="card-meta">
-            <span>50 obras • 5 níveis</span>
-            <span>Jogar →</span>
-          </div>
-        </div>
+        <button type="button" class="discipline-card" onclick="openDiscipline('artes')">
+          <div class="card-symbol-pad">🎨</div>
+          <h2>Artes</h2>
+        </button>
 
-        <div class="discipline-card" onclick="openDiscipline('historia')">
-          <div>
-            <span class="card-emoji">🏛️</span>
-            <h2>História</h2>
-            <p>Retratos de 50 figuras históricas e questões avançadas da Idade Média à Guerra Fria.</p>
-          </div>
-          <div class="card-meta">
-            <span>2 modos • 10 níveis</span>
-            <span>Explorar →</span>
-          </div>
-        </div>
+        <button type="button" class="discipline-card" onclick="openDiscipline('historia')">
+          <div class="card-symbol-pad">🏛️</div>
+          <h2>História</h2>
+        </button>
 
-        <div class="discipline-card" onclick="openDiscipline('literatura')">
-          <div>
-            <span class="card-emoji">📚</span>
-            <h2>Literatura</h2>
-            <p>50 grandes autores universais e brasileiros, além de 60 citações e trechos célebres.</p>
-          </div>
-          <div class="card-meta">
-            <span>2 modos • 11 níveis</span>
-            <span>Explorar →</span>
-          </div>
-        </div>
+        <button type="button" class="discipline-card" onclick="openDiscipline('literatura')">
+          <div class="card-symbol-pad">📚</div>
+          <h2>Literatura</h2>
+        </button>
 
-        <div class="discipline-card" onclick="openDiscipline('filosofia')">
-          <div>
-            <span class="card-emoji">🦉</span>
-            <h2>Filosofia</h2>
-            <p>50 filósofos, 60 aforismos de pensadores e artistas, e questões conceituais avançadas.</p>
-          </div>
-          <div class="card-meta">
-            <span>3 modos • 16 níveis</span>
-            <span>Explorar →</span>
-          </div>
-        </div>
+        <button type="button" class="discipline-card" onclick="openDiscipline('filosofia')">
+          <div class="card-symbol-pad">🦉</div>
+          <h2>Filosofia</h2>
+        </button>
       </div>
     </section>
 
-    <!-- SUBMENU DE MODOS (História, Literatura, Filosofia) -->
+    <!-- SUBMENU DE MODOS -->
     <section id="view-modes" class="hidden">
       <div class="top-nav">
-        <button class="btn-back" onclick="goHome()">← Voltar às Disciplinas</button>
+        <button class="btn-back" onclick="goHome()">← Voltar</button>
       </div>
       <div class="hero" style="margin-bottom: 24px;">
         <h1 id="discipline-title">Disciplina</h1>
-        <p id="discipline-subtitle">Selecione o modo de quiz desejado</p>
+        <p id="discipline-subtitle">Selecione o modo de quiz</p>
       </div>
       <div id="modes-container" class="modes-list"></div>
     </section>
@@ -730,7 +899,7 @@
     <section id="view-quiz" class="hidden">
       <div class="top-nav">
         <button class="btn-back" id="quiz-back-btn">← Voltar</button>
-        <div style="font-size: 14px; font-weight: 600; color: var(--text-muted);" id="quiz-breadcrumb"></div>
+        <div class="breadcrumb-pill" id="quiz-breadcrumb"></div>
       </div>
 
       <div class="levels-bar" id="levels-bar"></div>
@@ -740,9 +909,11 @@
           <div class="quiz-progress-text">
             Nível <span id="current-level-num">1</span> • Pergunta <span id="current-q-num">1</span> de 10
           </div>
-          <div class="global-stats">
-            <div class="stat-pill hits">Acertos: <span id="level-hits">0</span></div>
-            <div class="stat-pill misses">Erros: <span id="level-misses">0</span></div>
+          <!-- CONTAGEM ISOLADA APENAS DESTE QUIZ -->
+          <div class="quiz-score-bar">
+            <div class="stat-pill hits" title="Acertos neste quiz">✓ <span id="quiz-hits">0</span></div>
+            <div class="stat-pill misses" title="Erros neste quiz">✕ <span id="quiz-misses">0</span></div>
+            <button class="btn-reset-quiz" onclick="resetCurrentQuizScore()" title="Zerar placar deste quiz">↺</button>
           </div>
         </div>
 
@@ -750,7 +921,7 @@
           <div class="progress-fill" id="progress-fill"></div>
         </div>
 
-        <div class="prompt-tag" id="question-prompt">Quem pintou essa obra?</div>
+        <div class="prompt-tag"><span id="question-prompt">Quem pintou essa obra?</span></div>
 
         <div id="question-media-container"></div>
 
@@ -761,15 +932,15 @@
       <div id="quiz-summary-card" class="summary-card hidden">
         <div style="font-size: 42px; margin-bottom: 10px;" id="summary-emoji">🏆</div>
         <h2 id="summary-title">Nível Concluído!</h2>
-        <p style="color: var(--text-muted); font-size: 14px;" id="summary-subtitle"></p>
+        <p style="color: var(--gray-dark-muted); font-size: 14px;" id="summary-subtitle"></p>
         <div class="summary-score">
           <div class="summary-box hits">
             <span class="num" id="summary-hits">0</span>
-            <span style="font-size: 12px; font-weight: 600;">ACERTOS</span>
+            <span style="font-size: 12px; font-weight: 700;">ACERTOS</span>
           </div>
           <div class="summary-box misses">
             <span class="num" id="summary-misses">0</span>
-            <span style="font-size: 12px; font-weight: 600;">ERROS</span>
+            <span style="font-size: 12px; font-weight: 700;">ERROS</span>
           </div>
         </div>
         <div class="summary-actions">
@@ -780,12 +951,30 @@
     </section>
   </main>
 
+  <!-- MODAL PARA LINK OU UPLOAD MANUAL DE IMAGEM -->
+  <div id="img-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeImageModal()">
+    <div class="modal-card">
+      <h3 id="modal-item-title">Definir Imagem</h3>
+      <p id="modal-item-hint">Cole um link direto da internet ou envie uma foto do seu dispositivo (salva neste navegador).</p>
+      <input type="url" id="modal-url-input" class="modal-input" placeholder="https://exemplo.com/imagem.jpg" />
+      <input type="file" id="modal-file-input" accept="image/*" class="modal-input" />
+      <div class="modal-actions">
+        <button type="button" class="btn-back" onclick="clearCustomImage()">Restaurar Padrão</button>
+        <button type="button" class="btn-back" onclick="closeImageModal()">Cancelar</button>
+        <button type="button" class="btn-primary" onclick="saveCustomImage()">Salvar Imagem</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const QUIZ_DATA = {"artes": {"title": "Artes", "subtitle": "50 Obras-Primas da História da Arte", "icon": "palette", "modes": {"obras": {"title": "Quem pintou essa obra?", "type": "image", "prompt": "Quem pintou essa obra?", "items": [{"title": "Mona Lisa", "artist": "Leonardo da Vinci", "wiki": "Mona_Lisa", "options": ["Leonardo da Vinci", "Michelangelo", "Rafael Sanzio", "Sandro Botticelli"]}, {"title": "A Noite Estrelada", "artist": "Vincent van Gogh", "wiki": "The_Starry_Night", "options": ["Vincent van Gogh", "Claude Monet", "Paul Gauguin", "Edvard Munch"]}, {"title": "O Grito", "artist": "Edvard Munch", "wiki": "The_Scream", "options": ["Edvard Munch", "Egon Schiele", "Gustav Klimt", "Vincent van Gogh"]}, {"title": "A Última Ceia", "artist": "Leonardo da Vinci", "wiki": "The_Last_Supper_(Leonardo)", "options": ["Leonardo da Vinci", "Ticiano", "Caravaggio", "Tintoretto"]}, {"title": "A Criação de Adão", "artist": "Michelangelo", "wiki": "The_Creation_of_Adam", "options": ["Michelangelo", "Rafael Sanzio", "Donatello", "Leonardo da Vinci"]}, {"title": "Guernica", "artist": "Pablo Picasso", "wiki": "Guernica_(Picasso)", "options": ["Pablo Picasso", "Salvador Dalí", "Joan Miró", "Georges Braque"]}, {"title": "A Persistência da Memória", "artist": "Salvador Dalí", "wiki": "The_Persistence_of_Memory", "options": ["Salvador Dalí", "René Magritte", "Max Ernst", "Yves Tanguy"]}, {"title": "O Nascimento de Vênus", "artist": "Sandro Botticelli", "wiki": "The_Birth_of_Venus", "options": ["Sandro Botticelli", "Fra Angelico", "Rafael Sanzio", "Filippo Lippi"]}, {"title": "Moça com o Brinco de Pérola", "artist": "Johannes Vermeer", "wiki": "Girl_with_a_Pearl_Earring", "options": ["Johannes Vermeer", "Rembrandt", "Frans Hals", "Jan van Eyck"]}, {"title": "Abaporu", "artist": "Tarsila do Amaral", "wiki": "Abaporu", "options": ["Tarsila do Amaral", "Anita Malfatti", "Di Cavalcanti", "Candido Portinari"]}, {"title": "O Beijo", "artist": "Gustav Klimt", "wiki": "The_Kiss_(Klimt)", "options": ["Gustav Klimt", "Egon Schiele", "Alphonse Mucha", "Henri de Toulouse-Lautrec"]}, {"title": "Impressão, Nascer do Sol", "artist": "Claude Monet", "wiki": "Impression,_Sunrise", "options": ["Claude Monet", "Pierre-Auguste Renoir", "Camille Pissarro", "Edgar Degas"]}, {"title": "A Liberdade Guiando o Povo", "artist": "Eugène Delacroix", "wiki": "Liberty_Leading_the_People", "options": ["Eugène Delacroix", "Jacques-Louis David", "Théodore Géricault", "Jean-Auguste-Dominique Ingres"]}, {"title": "A Escola de Atenas", "artist": "Rafael Sanzio", "wiki": "The_School_of_Athens", "options": ["Rafael Sanzio", "Michelangelo", "Leonardo da Vinci", "Bramante"]}, {"title": "O Filho do Homem", "artist": "René Magritte", "wiki": "The_Son_of_Man", "options": ["René Magritte", "Salvador Dalí", "Giorgio de Chirico", "Paul Delvaux"]}, {"title": "A Grande Onda de Kanagawa", "artist": "Katsushika Hokusai", "wiki": "The_Great_Wave_off_Kanagawa", "options": ["Katsushika Hokusai", "Utagawa Hiroshige", "Kitagawa Utamaro", "Tōshūsai Sharaku"]}, {"title": "Gótico Americano", "artist": "Grant Wood", "wiki": "American_Gothic", "options": ["Grant Wood", "Edward Hopper", "Norman Rockwell", "Andrew Wyeth"]}, {"title": "As Meninas", "artist": "Diego Velázquez", "wiki": "Las_Meninas", "options": ["Diego Velázquez", "Francisco Goya", "El Greco", "Bartolomé Esteban Murillo"]}, {"title": "O Jardim das Delícias Terrenas", "artist": "Hieronymus Bosch", "wiki": "The_Garden_of_Earthly_Delights", "options": ["Hieronymus Bosch", "Pieter Bruegel, o Velho", "Jan van Eyck", "Albrecht Dürer"]}, {"title": "Nighthawks (Falcões da Noite)", "artist": "Edward Hopper", "wiki": "Nighthawks_(Hopper)", "options": ["Edward Hopper", "Grant Wood", "Georgia O'Keeffe", "Roy Lichtenstein"]}, {"title": "A Ronda Noturna", "artist": "Rembrandt", "wiki": "The_Night_Watch", "options": ["Rembrandt", "Johannes Vermeer", "Peter Paul Rubens", "Frans Hals"]}, {"title": "O Casal Arnolfini", "artist": "Jan van Eyck", "wiki": "Arnolfini_Portrait", "options": ["Jan van Eyck", "Rogier van der Weyden", "Hans Memling", "Hieronymus Bosch"]}, {"title": "Les Demoiselles d'Avignon", "artist": "Pablo Picasso", "wiki": "Les_Demoiselles_d'Avignon", "options": ["Pablo Picasso", "Henri Matisse", "Georges Braque", "Amedeo Modigliani"]}, {"title": "A Dança", "artist": "Henri Matisse", "wiki": "Dance_(Matisse)", "options": ["Henri Matisse", "André Derain", "Paul Gauguin", "Marc Chagall"]}, {"title": "Saturno Devorando um Filho", "artist": "Francisco Goya", "wiki": "Saturn_Devouring_His_Son", "options": ["Francisco Goya", "Diego Velázquez", "Caravaggio", "El Greco"]}, {"title": "O Caminhante sobre o Mar de Névoa", "artist": "Caspar David Friedrich", "wiki": "Wanderer_above_the_Sea_of_Fog", "options": ["Caspar David Friedrich", "J. M. W. Turner", "John Constable", "Eugène Delacroix"]}, {"title": "O Almoço no Barco", "artist": "Pierre-Auguste Renoir", "wiki": "Luncheon_of_the_Boating_Party", "options": ["Pierre-Auguste Renoir", "Claude Monet", "Édouard Manet", "Edgar Degas"]}, {"title": "Almoço sobre a Relva", "artist": "Édouard Manet", "wiki": "Le_Déjeuner_sur_l'herbe", "options": ["Édouard Manet", "Claude Monet", "Gustave Courbet", "Paul Cézanne"]}, {"title": "A Balsa da Medusa", "artist": "Théodore Géricault", "wiki": "The_Raft_of_the_Medusa", "options": ["Théodore Géricault", "Eugène Delacroix", "Jacques-Louis David", "Francisco Goya"]}, {"title": "A Primavera", "artist": "Sandro Botticelli", "wiki": "Primavera_(Botticelli)", "options": ["Sandro Botticelli", "Leonardo da Vinci", "Piero della Francesca", "Andrea Mantegna"]}, {"title": "O Juramento dos Horácios", "artist": "Jacques-Louis David", "wiki": "Oath_of_the_Horatii", "options": ["Jacques-Louis David", "Jean-Auguste-Dominique Ingres", "Nicolas Poussin", "Théodore Géricault"]}, {"title": "A Vocação de São Mateus", "artist": "Caravaggio", "wiki": "The_Calling_of_St_Matthew", "options": ["Caravaggio", "Artemisia Gentileschi", "Annibale Carracci", "Jusepe de Ribera"]}, {"title": "Uma Tarde de Domingo na Ilha de Grande Jatte", "artist": "Georges Seurat", "wiki": "A_Sunday_Afternoon_on_the_Island_of_La_Grande_Jatte", "options": ["Georges Seurat", "Paul Signac", "Camille Pissarro", "Claude Monet"]}, {"title": "O Enterro do Conde de Orgaz", "artist": "El Greco", "wiki": "The_Burial_of_the_Count_of_Orgaz", "options": ["El Greco", "Diego Velázquez", "Francisco de Zurbarán", "Ticiano"]}, {"title": "A Torre de Babel", "artist": "Pieter Bruegel, o Velho", "wiki": "The_Tower_of_Babel_(Bruegel)", "options": ["Pieter Bruegel, o Velho", "Hieronymus Bosch", "Albrecht Dürer", "Lucas Cranach"]}, {"title": "O Três de Maio de 1808", "artist": "Francisco Goya", "wiki": "The_Third_of_May_1808", "options": ["Francisco Goya", "Édouard Manet", "Eugène Delacroix", "Diego Velázquez"]}, {"title": "A Aula de Anatomia do Dr. Tulp", "artist": "Rembrandt", "wiki": "The_Anatomy_Lesson_of_Dr._Nicolaes_Tulp", "options": ["Rembrandt", "Johannes Vermeer", "Frans Hals", "Jan Steen"]}, {"title": "Os Jogadores de Cartas", "artist": "Paul Cézanne", "wiki": "The_Card_Players", "options": ["Paul Cézanne", "Paul Gauguin", "Vincent van Gogh", "Henri de Toulouse-Lautrec"]}, {"title": "De Onde Viemos? O Que Somos? Para Onde Vamos?", "artist": "Paul Gauguin", "wiki": "Where_Do_We_Come_From?_What_Are_We?_Where_Are_We_Going?", "options": ["Paul Gauguin", "Henri Rousseau", "Henri Matisse", "Vincent van Gogh"]}, {"title": "Judite Decapitando Holofernes", "artist": "Artemisia Gentileschi", "wiki": "Judith_Slaying_Holofernes_(Artemisia_Gentileschi,_Naples)", "options": ["Artemisia Gentileschi", "Caravaggio", "Guido Reni", "Peter Paul Rubens"]}, {"title": "O Amor Sacro e o Amor Profano", "artist": "Ticiano", "wiki": "Sacred_and_Profane_Love", "options": ["Ticiano", "Giorgione", "Tintoretto", "Paolo Veronese"]}, {"title": "Os Embaixadores", "artist": "Hans Holbein, o Jovem", "wiki": "The_Ambassadors_(Holbein)", "options": ["Hans Holbein, o Jovem", "Albrecht Dürer", "Jan van Eyck", "Lucas Cranach, o Velho"]}, {"title": "Chuva, Vapor e Velocidade", "artist": "J. M. W. Turner", "wiki": "Rain,_Steam_and_Speed_–_The_Great_Western_Railway", "options": ["J. M. W. Turner", "John Constable", "Caspar David Friedrich", "Claude Monet"]}, {"title": "O Balanço", "artist": "Jean-Honoré Fragonard", "wiki": "The_Swing_(Fragonard)", "options": ["Jean-Honoré Fragonard", "François Boucher", "Antoine Watteau", "Thomas Gainsborough"]}, {"title": "No. 5, 1948", "artist": "Jackson Pollock", "wiki": "No._5,_1948", "options": ["Jackson Pollock", "Willem de Kooning", "Mark Rothko", "Franz Kline"]}, {"title": "Composição VIII", "artist": "Wassily Kandinsky", "wiki": "Composition_VIII", "options": ["Wassily Kandinsky", "Piet Mondrian", "Kazimir Malevich", "Paul Klee"]}, {"title": "O Mundo de Christina", "artist": "Andrew Wyeth", "wiki": "Christina's_World", "options": ["Andrew Wyeth", "Edward Hopper", "Grant Wood", "Winslow Homer"]}, {"title": "A Descida da Cruz", "artist": "Rogier van der Weyden", "wiki": "The_Descent_from_the_Cross_(van_der_Weyden)", "options": ["Rogier van der Weyden", "Jan van Eyck", "Hans Memling", "Hugo van der Goes"]}, {"title": "O Temerário Rebocado para o Desmanche", "artist": "J. M. W. Turner", "wiki": "The_Fighting_Temeraire", "options": ["J. M. W. Turner", "John Constable", "Théodore Géricault", "Gustave Courbet"]}, {"title": "Os Retirantes", "artist": "Candido Portinari", "wiki": "pt:Os_Retirantes", "options": ["Candido Portinari", "Di Cavalcanti", "Lasar Segall", "Tarsila do Amaral"]}]}}}, "historia": {"title": "História", "subtitle": "Grandes Figuras & História Avançada", "icon": "landmark", "modes": {"figuras": {"title": "Quem é essa figura histórica?", "type": "image", "prompt": "Quem é essa figura histórica?", "items": [{"name": "Napoleão Bonaparte", "wiki": "Napoleon", "options": ["Napoleão Bonaparte", "Luís XIV", "Duque de Wellington", "Simón Bolívar"]}, {"name": "Júlio César", "wiki": "Julius_Caesar", "options": ["Júlio César", "Augusto", "Marco Antônio", "Nero"]}, {"name": "Abraham Lincoln", "wiki": "Abraham_Lincoln", "options": ["Abraham Lincoln", "George Washington", "Ulysses S. Grant", "Thomas Jefferson"]}, {"name": "Winston Churchill", "wiki": "Winston_Churchill", "options": ["Winston Churchill", "Neville Chamberlain", "Franklin D. Roosevelt", "Charles de Gaulle"]}, {"name": "Alexandre, o Grande", "wiki": "Alexander_the_Great", "options": ["Alexandre, o Grande", "Filipe II da Macedônia", "Leônidas I", "Péricles"]}, {"name": "Cleópatra", "wiki": "Cleopatra", "options": ["Cleópatra", "Nefertiti", "Hatshepsut", "Agripina"]}, {"name": "Mahatma Gandhi", "wiki": "Mahatma_Gandhi", "options": ["Mahatma Gandhi", "Jawaharlal Nehru", "Rabindranath Tagore", "Dalai Lama"]}, {"name": "Dom Pedro II", "wiki": "Pedro_II_of_Brazil", "options": ["Dom Pedro II", "Dom Pedro I", "Marechal Deodoro", "Barão do Rio Branco"]}, {"name": "Rainha Vitória", "wiki": "Queen_Victoria", "options": ["Rainha Vitória", "Elizabeth I", "Maria Antonieta", "Catarina, a Grande"]}, {"name": "Nelson Mandela", "wiki": "Nelson_Mandela", "options": ["Nelson Mandela", "Desmond Tutu", "Kofi Annan", "Martin Luther King Jr."]}, {"name": "Otto von Bismarck", "wiki": "Otto_von_Bismarck", "options": ["Otto von Bismarck", "Guilherme II", "Klemens von Metternich", "Frederico, o Grande"]}, {"name": "Luís XIV", "wiki": "Louis_XIV", "options": ["Luís XIV", "Luís XVI", "Cardeal Richelieu", "Henrique IV"]}, {"name": "Catarina, a Grande", "wiki": "Catherine_the_Great", "options": ["Catarina, a Grande", "Maria Teresa da Áustria", "Rainha Vitória", "Isabel I da Rússia"]}, {"name": "George Washington", "wiki": "George_Washington", "options": ["George Washington", "Thomas Jefferson", "John Adams", "Benjamin Franklin"]}, {"name": "Simón Bolívar", "wiki": "Simón_Bolívar", "options": ["Simón Bolívar", "José de San Martín", "Bernardo O'Higgins", "Antonio José de Sucre"]}, {"name": "Genghis Khan", "wiki": "Genghis_Khan", "options": ["Genghis Khan", "Kublai Khan", "Tamerlão", "Átila, o Huno"]}, {"name": "Elizabeth I", "wiki": "Elizabeth_I", "options": ["Elizabeth I", "Maria Stuart", "Maria I (Bloody Mary)", "Ana Bolena"]}, {"name": "Franklin D. Roosevelt", "wiki": "Franklin_D._Roosevelt", "options": ["Franklin D. Roosevelt", "Harry S. Truman", "Dwight D. Eisenhower", "Theodore Roosevelt"]}, {"name": "Carlos Magno", "wiki": "Charlemagne", "options": ["Carlos Magno", "Clóvis I", "Otto I", "Frederico Barbarossa"]}, {"name": "Getúlio Vargas", "wiki": "Getúlio_Vargas", "options": ["Getúlio Vargas", "Juscelino Kubitschek", "Washington Luís", "João Goulart"]}, {"name": "John D. Rockefeller", "wiki": "John_D._Rockefeller", "options": ["John D. Rockefeller", "Andrew Carnegie", "J. P. Morgan", "Henry Ford"]}, {"name": "Marco Antônio", "wiki": "Mark_Antony", "options": ["Marco Antônio", "Júlio César", "Pompeu", "Otaviano Augusto"]}, {"name": "Constantino, o Grande", "wiki": "Constantine_the_Great", "options": ["Constantino, o Grande", "Justiniano I", "Diocleciano", "Teodósio I"]}, {"name": "Joana d'Arc", "wiki": "Joan_of_Arc", "options": ["Joana d'Arc", "Leonor da Aquitânia", "Catarina de Médici", "Maria Antonieta"]}, {"name": "Pedro, o Grande", "wiki": "Peter_the_Great", "options": ["Pedro, o Grande", "Ivã, o Terrível", "Nicolau II", "Alexandre I"]}, {"name": "Theodore Roosevelt", "wiki": "Theodore_Roosevelt", "options": ["Theodore Roosevelt", "William Howard Taft", "Woodrow Wilson", "Ulysses S. Grant"]}, {"name": "Charles de Gaulle", "wiki": "Charles_de_Gaulle", "options": ["Charles de Gaulle", "Philippe Pétain", "Georges Clemenceau", "François Mitterrand"]}, {"name": "Benjamin Franklin", "wiki": "Benjamin_Franklin", "options": ["Benjamin Franklin", "Thomas Paine", "John Hancock", "Samuel Adams"]}, {"name": "Maria Antonieta", "wiki": "Marie_Antoinette", "options": ["Maria Antonieta", "Josefina de Beauharnais", "Madame de Pompadour", "Catarina de Médici"]}, {"name": "Nicolau II da Rússia", "wiki": "Nicholas_II", "options": ["Nicolau II da Rússia", "Alexandre III", "Jorge V", "Guilherme II"]}, {"name": "Klemens von Metternich", "wiki": "Klemens_von_Metternich", "options": ["Klemens von Metternich", "Talleyrand", "Otto von Bismarck", "Lord Castlereagh"]}, {"name": "Frederico, o Grande", "wiki": "Frederick_the_Great", "options": ["Frederico, o Grande", "José II da Áustria", "Guilherme I", "Gustavo Adolfo"]}, {"name": "Cardeal Richelieu", "wiki": "Cardinal_Richelieu", "options": ["Cardeal Richelieu", "Cardeal Mazarin", "Inácio de Loyola", "Tomás de Torquemada"]}, {"name": "Maximilien de Robespierre", "wiki": "Maximilien_Robespierre", "options": ["Maximilien de Robespierre", "Georges Danton", "Jean-Paul Marat", "Marquês de Lafayette"]}, {"name": "Giuseppe Garibaldi", "wiki": "Giuseppe_Garibaldi", "options": ["Giuseppe Garibaldi", "Camillo di Cavour", "Giuseppe Mazzini", "Vítor Emanuel II"]}, {"name": "Oliver Cromwell", "wiki": "Oliver_Cromwell", "options": ["Oliver Cromwell", "Carlos I da Inglaterra", "Guilherme de Orange", "Duque de Marlborough"]}, {"name": "Mustafa Kemal Atatürk", "wiki": "Mustafa_Kemal_Atatürk", "options": ["Mustafa Kemal Atatürk", "Enver Pasha", "Abdul Hamid II", "Suleiman, o Magnífico"]}, {"name": "Suleiman, o Magnífico", "wiki": "Suleiman_the_Magnificent", "options": ["Suleiman, o Magnífico", "Mehmed II", "Selim I", "Saladino"]}, {"name": "Duke of Wellington (Arthur Wellesley)", "wiki": "Arthur_Wellesley,_1st_Duke_of_Wellington", "options": ["Duke of Wellington (Arthur Wellesley)", "Almirante Horatio Nelson", "Marechal Ney", "Gebhard von Blücher"]}, {"name": "Barão do Rio Branco", "wiki": "José_Paranhos,_Baron_of_Rio_Branco", "options": ["Barão do Rio Branco", "Joaquim Nabuco", "Rui Barbosa", "Duque de Caxias"]}, {"name": "Talleyrand", "wiki": "Charles_Maurice_de_Talleyrand-Périgord", "options": ["Talleyrand", "Joseph Fouché", "Klemens von Metternich", "Marquês de Condorcet"]}, {"name": "Andrew Carnegie", "wiki": "Andrew_Carnegie", "options": ["Andrew Carnegie", "John D. Rockefeller", "Cornelius Vanderbilt", "Henry Clay Frick"]}, {"name": "J. P. Morgan", "wiki": "J._P._Morgan", "options": ["J. P. Morgan", "John D. Rockefeller", "Andrew Mellon", "Jay Gould"]}, {"name": "Justiniano I", "wiki": "Justinian_I", "options": ["Justiniano I", "Constantino, o Grande", "Heráclio", "Basílio II"]}, {"name": "Guilherme II da Alemanha", "wiki": "Wilhelm_II", "options": ["Guilherme II da Alemanha", "Francisco Ferdinando", "Paul von Hindenburg", "Erich Ludendorff"]}, {"name": "Georges Clemenceau", "wiki": "Georges_Clemenceau", "options": ["Georges Clemenceau", "Raymond Poincaré", "Aristide Briand", "David Lloyd George"]}, {"name": "Tamerlão (Timur)", "wiki": "Timur", "options": ["Tamerlão (Timur)", "Genghis Khan", "Babur", "Akbar, o Grande"]}, {"name": "Lorenzo de Médici", "wiki": "Lorenzo_de'_Medici", "options": ["Lorenzo de Médici", "Cosimo de Médici", "César Bórgia", "Girolamo Savonarola"]}, {"name": "Almirante Horatio Nelson", "wiki": "Horatio_Nelson,_1st_Viscount_Nelson", "options": ["Almirante Horatio Nelson", "Duque de Wellington", "Francis Drake", "James Cook"]}, {"name": "Duque de Caxias", "wiki": "Luís_Alves_de_Lima_e_Silva,_Duke_of_Caxias", "options": ["Duque de Caxias", "Marquês de Tamandaré", "General Osório", "Marechal Floriano Peixoto"]}]}, "geral": {"title": "História Geral (Avançado)", "type": "question", "prompt": "História — Pós-Antiguidade até a Guerra Fria", "items": [{"q": "Qual foi a última batalha de Napoleão Bonaparte, travada em 18 de junho de 1815?", "a": "Batalha de Waterloo", "options": ["Batalha de Waterloo", "Batalha de Leipzig", "Batalha de Austerlitz", "Batalha de Borodino"]}, {"q": "Em que data ocorreu a Queda da Bastilha, marco simbólico do início da Revolução Francesa?", "a": "14 de julho de 1789", "options": ["14 de julho de 1789", "26 de agosto de 1789", "21 de janeiro de 1793", "9 de novembro de 1799"]}, {"q": "Qual tratado encerrou oficialmente a Primeira Guerra Mundial em 1919, impondo severas sanções à Alemanha?", "a": "Tratado de Versalhes", "options": ["Tratado de Versalhes", "Tratado de Brest-Litovsk", "Tratado de Tordesilhas", "Tratado de Utrecht"]}, {"q": "Qual cidade bizantina caiu diante do Império Otomano em 1453, marcando o fim da Idade Média?", "a": "Constantinopla", "options": ["Constantinopla", "Antioquia", "Alexandria", "Tessalônica"]}, {"q": "Qual evento desencadeou diretamente o início da Primeira Guerra Mundial em junho de 1914?", "a": "O assassinato do arquiduque Francisco Ferdinando em Sarajevo", "options": ["O assassinato do arquiduque Francisco Ferdinando em Sarajevo", "A invasão alemã da Polônia", "O afundamento do navio Lusitania", "A crise de Agadir no Marrocos"]}, {"q": "Qual crise de outubro de 1962 colocou EUA e URSS à beira de uma guerra nuclear?", "a": "Crise dos Mísseis de Cuba", "options": ["Crise dos Mísseis de Cuba", "Bloqueio de Berlim", "Guerra da Coreia", "Crise do Canal de Suez"]}, {"q": "Quem liderou a Reforma Protestante ao afixar as 95 Teses em Wittenberg em 1517?", "a": "Martinho Lutero", "options": ["Martinho Lutero", "João Calvino", "Ulrico Zuínglio", "Jan Hus"]}, {"q": "Qual batalha naval de 1805 garantiu a supremacia marítima britânica contra a frota franco-espanhola?", "a": "Batalha de Trafalgar", "options": ["Batalha de Trafalgar", "Batalha do Nilo", "Batalha de Jutlândia", "Batalha de Lepanto"]}, {"q": "Qual muro construído em 1961 tornou-se o maior símbolo físico da Guerra Fria na Europa?", "a": "Muro de Berlim", "options": ["Muro de Berlim", "Linha Maginot", "Cortina de Ferro de Viena", "Muro de Potsdam"]}, {"q": "Qual foi a operação aliada de desembarque na Normandia em 6 de junho de 1944 (Dia D)?", "a": "Operação Overlord", "options": ["Operação Overlord", "Operação Barbarossa", "Operação Market Garden", "Operação Torch"]}, {"q": "O que levou diretamente à Queda da Bastilha em 14 de julho de 1789?", "a": "A crise econômica, a demissão do ministro Necker e a busca do povo parisiense por pólvora para se defender das tropas reais", "options": ["A crise econômica, a demissão do ministro Necker e a busca do povo parisiense por pólvora para se defender das tropas reais", "A execução pública do rei Luís XVI na Praça da Concórdia", "A invasão da França pelo exército prussiano do Duque de Brunswick", "A abolição imediata da monarquia decretada por Robespierre"]}, {"q": "Qual tratado de 1648 encerrou a Guerra dos Trinta Anos e estabeleceu o conceito moderno de soberania nacional?", "a": "Paz de Vestfália", "options": ["Paz de Vestfália", "Paz de Augsburgo", "Tratado de Utrecht", "Congresso de Viena"]}, {"q": "Qual foi o principal objetivo do Congresso de Viena (1814–1815) após a derrota de Napoleão?", "a": "Restaurar as monarquias legítimas e o equilíbrio de poder na Europa", "options": ["Restaurar as monarquias legítimas e o equilíbrio de poder na Europa", "Criar a Liga das Nações para abolir as guerras", "Unificar a Alemanha e a Itália em repúblicas constitucionais", "Dividir o continente africano entre as potências europeias"]}, {"q": "Qual batalha de 1942–1943 é considerada o ponto de virada decisivo na Frente Oriental da Segunda Guerra Mundial?", "a": "Batalha de Stalingrado", "options": ["Batalha de Stalingrado", "Batalha de Kursk", "Cerco de Leningrado", "Batalha de Moscou"]}, {"q": "O que foi a 'Noite de São Bartolomeu' (1572) na França?", "a": "O massacre de milhares de protestantes huguenotes em Paris durante as Guerras de Religião", "options": ["O massacre de milhares de protestantes huguenotes em Paris durante as Guerras de Religião", "A assinatura do Édito de Nantes garantindo liberdade religiosa", "A tomada do poder por Napoleão no Golpe de 18 de Brumário", "A coroação de Carlos Magno pelo Papa Leão III"]}, {"q": "Qual documento inglês de 1215 limitou o poder absoluto do rei João Sem Terra perante os barões?", "a": "Magna Carta", "options": ["Magna Carta", "Bill of Rights", "Petição de Direitos", "Ato de Supremacia"]}, {"q": "O que foi o Plano Marshall lançado pelos Estados Unidos em 1947?", "a": "Um programa maciço de ajuda financeira para reconstruir a Europa Ocidental e conter o avanço soviético", "options": ["Um programa maciço de ajuda financeira para reconstruir a Europa Ocidental e conter o avanço soviético", "A criação da aliança militar da OTAN no Atlântico Norte", "O plano de invasão anfíbia ao arquipélago japonês", "Um acordo de desarmamento nuclear assinado com Nikita Khrushchev"]}, {"q": "Qual conflito entre 1337 e 1453 opôs Inglaterra e França por disputas dinásticas e territoriais?", "a": "Guerra dos Cem Anos", "options": ["Guerra dos Cem Anos", "Guerra das Duas Rosas", "Guerra dos Trinta Anos", "Guerra de Sucessão Espanhola"]}, {"q": "Qual imperador francês foi capturado na Batalha de Sedan em 1870, precipitando o fim do Segundo Império Francês?", "a": "Napoleão III", "options": ["Napoleão III", "Napoleão Bonaparte", "Luís Filipe I", "Carlos X"]}, {"q": "O que determinava o Édito de Nantes, promulgado por Henrique IV em 1598?", "a": "Concedia liberdade de culto e direitos civis aos protestantes huguenotes na França católica", "options": ["Concedia liberdade de culto e direitos civis aos protestantes huguenotes na França católica", "Expulsava todos os protestantes do território francês", "Declarava o catolicismo como única religião permitida na Europa", "Fundava a Companhia Francesa das Índias Orientais"]}, {"q": "Qual foi a 'Batalha dos Três Imperadores' (1805), considerada a obra-prima tática de Napoleão Bonaparte?", "a": "Batalha de Austerlitz", "options": ["Batalha de Austerlitz", "Batalha de Jena", "Batalha de Wagram", "Batalha de Friedland"]}, {"q": "Qual guerra entre 1853 e 1856 opôs a Rússia a uma coalizão formada por Império Otomano, França, Reino Unido e Sardenha?", "a": "Guerra da Crimeia", "options": ["Guerra da Crimeia", "Guerra Russo-Turca", "Guerra dos Bálcãs", "Guerra Russo-Japonesa"]}, {"q": "O que foi a 'Defenestração de Praga' de 1618?", "a": "O ato de nobres protestantes arremessarem representantes católicos do imperador pela janela, iniciando a Guerra dos Trinta Anos", "options": ["O ato de nobres protestantes arremessarem representantes católicos do imperador pela janela, iniciando a Guerra dos Trinta Anos", "A rendição da Tchecoslováquia à Alemanha nazista no Acordo de Munique", "A invasão soviética para esmagar a Primavera de Praga", "A assinatura da paz entre hussitas e o Papa Martinho V"]}, {"q": "Qual tratado de 1494 dividiu as terras recém-descobertas fora da Europa entre Portugal e Espanha?", "a": "Tratado de Tordesilhas", "options": ["Tratado de Tordesilhas", "Tratado de Saragoça", "Tratado de Madri", "Tratado de Utrecht"]}, {"q": "O que significou a 'Revolução Gloriosa' de 1688 na Inglaterra?", "a": "A deposição incruenta de Jaime II e a consolidação da monarquia parlamentar com a Bill of Rights", "options": ["A deposição incruenta de Jaime II e a consolidação da monarquia parlamentar com a Bill of Rights", "A execução do rei Carlos I e a proclamação da República de Cromwell", "A unificação definitiva das coroas da Inglaterra e da Escócia", "A vitória inglesa sobre a Invencível Armada espanhola"]}, {"q": "Qual conferência de 1938 cedeu a região tcheca dos Sudetos à Alemanha nazista na política de apaziguamento?", "a": "Conferência de Munique", "options": ["Conferência de Munique", "Conferência de Ialta", "Conferência de Potsdam", "Conferência de Teerã"]}, {"q": "Qual foi o estopim da Guerra Franco-Prussiana em 1870, manipulado por Otto von Bismarck?", "a": "O Telegrama de Ems", "options": ["O Telegrama de Ems", "O Telegrama Zimmermann", "A Crise de Luxemburgo", "O Incidente de Fashoda"]}, {"q": "Qual evento econômico de 1873 a 1896 ficou conhecido antes de 1929 como a 'Longa Depressão'?", "a": "Uma crise deflacionária global desencadeada pelo pânico financeiro de Viena e Nova York após o boom ferroviário", "options": ["Uma crise deflacionária global desencadeada pelo pânico financeiro de Viena e Nova York após o boom ferroviário", "O colapso da Bolsa de Valores de Nova York na Quinta-Feira Negra", "A hiperinflação da República de Weimar após o Tratado de Versalhes", "O bloqueio continental imposto por Napoleão contra a Inglaterra"]}, {"q": "Qual pacto de não agressão foi assinado entre Alemanha Nazista e União Soviética em agosto de 1939?", "a": "Pacto Molotov-Ribbentrop", "options": ["Pacto Molotov-Ribbentrop", "Pacto Antikomintern", "Pacto de Aço", "Tratado de Rapallo"]}, {"q": "Qual batalha naval de 1571 conteve a expansão naval do Império Otomano no Mediterrâneo?", "a": "Batalha de Lepanto", "options": ["Batalha de Lepanto", "Batalha de Trafalgar", "Batalha de Salamina", "Batalha de Preveza"]}, {"q": "O que foi a 'Bula de Ouro' de 1356 promulgada pelo imperador Carlos IV?", "a": "A lei constitucional que fixou os sete príncipes-eleitores do Sacro Império Romano-Germânico", "options": ["A lei constitucional que fixou os sete príncipes-eleitores do Sacro Império Romano-Germânico", "O decreto papal que excomungou Martinho Lutero", "A bula que dividiu o Novo Mundo entre Portugal e Castela", "O acordo que encerrou a Querela das Investiduras"]}, {"q": "Qual tratado de 843 dividiu o Império Carolíngio entre os três netos de Carlos Magno?", "a": "Tratado de Verdun", "options": ["Tratado de Verdun", "Tratado de Mersen", "Concordata de Worms", "Tratado de Troyes"]}, {"q": "O que foi a 'Fronda' (1648–1653) durante a menoridade de Luís XIV na França?", "a": "Uma série de revoltas da nobreza e dos parlamentos contra a centralização absolutista conduzida pelo Cardeal Mazarin", "options": ["Uma série de revoltas da nobreza e dos parlamentos contra a centralização absolutista conduzida pelo Cardeal Mazarin", "A guerra civil entre católicos e calvinistas liderada por Henrique de Navarra", "A revolta camponesa que precedeu a convocação dos Estados Gerais em 1789", "Uma expedição militar francesa para conquistar os Países Baixos espanhóis"]}, {"q": "Qual batalha de 1813, conhecida como a 'Batalha das Nações', selou a derrota de Napoleão na Alemanha?", "a": "Batalha de Leipzig", "options": ["Batalha de Leipzig", "Batalha de Dresden", "Batalha de Lutzen", "Batalha de Ulm"]}, {"q": "Qual doutrina enunciada em 1947 prometia apoio americano a povos livres ameaçados por minorias armadas ou pressões externas?", "a": "Doutrina Truman", "options": ["Doutrina Truman", "Doutrina Monroe", "Doutrina Eisenhower", "Doutrina Brejnev"]}, {"q": "Qual foi a causa imediata da entrada do Reino Unido na Primeira Guerra Mundial em agosto de 1914?", "a": "A violação alemã da neutralidade da Bélgica (Plano Schlieffen)", "options": ["A violação alemã da neutralidade da Bélgica (Plano Schlieffen)", "A declaração de guerra da Áustria-Hungria à Sérvia", "A mobilização geral do exército russo", "O ataque alemão à fortaleza francesa de Verdun"]}, {"q": "O que foi a 'Restauração Meiji' iniciada no Japão em 1868?", "a": "O fim do Xogunato Tokugawa e a rápida modernização industrial e militar sob o imperador Meiji", "options": ["O fim do Xogunato Tokugawa e a rápida modernização industrial e militar sob o imperador Meiji", "O fechamento total dos portos japoneses aos estrangeiros (Sakoku)", "A invasão japonesa da Manchúria e criação do Estado de Manchukuo", "A rendição incondicional do Japão a bordo do encouraçado USS Missouri"]}, {"q": "Qual evento de 1848 abalou simultaneamente França, Império Austríaco, Estados Alemães e Italianos?", "a": "A Primavera dos Povos (onda de revoluções liberais e nacionalistas)", "options": ["A Primavera dos Povos (onda de revoluções liberais e nacionalistas)", "A Guerra Austro-Prussiana", "A Comuna de Paris", "O Congresso de Berlim"]}, {"q": "O que foi a 'Crise de Suez' de 1956?", "a": "A intervenção militar de Reino Unido, França e Israel contra o Egito após Nasser nacionalizar o Canal de Suez, encerrada sob pressão de EUA e URSS", "options": ["A intervenção militar de Reino Unido, França e Israel contra o Egito após Nasser nacionalizar o Canal de Suez, encerrada sob pressão de EUA e URSS", "A guerra entre Egito e Síria contra Israel no feriado do Yom Kippur", "A construção da Represa de Assuã financiada pelo Banco Mundial", "A invasão soviética do Egito durante a Guerra dos Seis Dias"]}, {"q": "Qual batalha de 1415 demonstrou a superioridade do arco longo inglês sobre a cavalaria pesada francesa?", "a": "Batalha de Azincourt", "options": ["Batalha de Azincourt", "Batalha de Hastings", "Batalha de Poitiers", "Batalha de Bosworth"]}, {"q": "O que foi a 'Concordata de Worms' de 1122?", "a": "O acordo entre o Papa Calisto II e o imperador Henrique V que encerrou a Querela das Investiduras", "options": ["O acordo entre o Papa Calisto II e o imperador Henrique V que encerrou a Querela das Investiduras", "O decreto imperial que baniu Martinho Lutero do Sacro Império", "A aliança entre o Papa Urbano II e os cruzados em Clermont", "O tratado que dividiu o Sacro Império após a morte de Frederico II"]}, {"q": "Qual tratado de 1713 encerrou a Guerra de Sucessão Espanhola e consolidou o princípio do equilíbrio de poder europeu?", "a": "Tratado de Utrecht", "options": ["Tratado de Utrecht", "Paz de Ryswick", "Tratado de Rastatt", "Paz de Aix-la-Chapelle"]}, {"q": "O que foi o 'Incidente de Fashoda' de 1898?", "a": "O impasse territorial no Sudão que quase levou Reino Unido e França à guerra durante a Partilha da África", "options": ["O impasse territorial no Sudão que quase levou Reino Unido e França à guerra durante a Partilha da África", "A revolta dos Boxers contra as legações estrangeiras em Pequim", "O confronto naval que iniciou a Guerra Hispano-Americana em Havana", "A crise diplomática causada pelo envio da canhoneira alemã Panther a Agadir"]}, {"q": "Qual reforma econômica soviética de 1921 introduziu elementos limitados de livre mercado após o Comunismo de Guerra?", "a": "NEP (Nova Política Econômica)", "options": ["NEP (Nova Política Econômica)", "Perestroika", "Primeiro Plano Quinquenal", "Glasnost"]}, {"q": "O que foi a 'Dieta de Worms' de 1521?", "a": "A assembleia imperial presidida por Carlos V onde Martinho Lutero recusou-se a retratar seus escritos", "options": ["A assembleia imperial presidida por Carlos V onde Martinho Lutero recusou-se a retratar seus escritos", "O concílio ecumênico que organizou a Contrarreforma Católica", "A reunião que estabeleceu o princípio 'Cuius regio, eius religio'", "O tribunal que condenou Giordano Bruno à fogueira"]}, {"q": "Qual batalha de 1709 marcou o declínio da Suécia como grande potência europeia diante da Rússia de Pedro, o Grande?", "a": "Batalha de Poltava", "options": ["Batalha de Poltava", "Batalha de Narva", "Batalha de Rossbach", "Batalha de Leuthen"]}, {"q": "O que foi o 'Golpe de 9 de Termidor' (27 de julho de 1794) na Revolução Francesa?", "a": "A queda e execução de Maximilien de Robespierre, encerrando a fase do Grande Terror jacobino", "options": ["A queda e execução de Maximilien de Robespierre, encerrando a fase do Grande Terror jacobino", "O golpe militar que instalou Napoleão Bonaparte como Primeiro Cônsul", "A invasão do Palácio das Tulherias e a prisão da família real", "A promulgação da Constituição Civil do Clero"]}, {"q": "Qual crise de 1911 envolveu o envio da canhoneira alemã Panther a um porto marroquino, elevando as tensões pré-1914?", "a": "Segunda Crise Marroquina (Crise de Agadir)", "options": ["Segunda Crise Marroquina (Crise de Agadir)", "Crise da Bósnia", "Incidente de Sarajevo", "Crise de Tânger"]}, {"q": "O que estabeleceu a 'Doutrina Brejnev' formulada após a invasão da Tchecoslováquia em 1968?", "a": "O direito da URSS de intervir militarmente em qualquer país do bloco socialista onde o regime estivesse ameaçado", "options": ["O direito da URSS de intervir militarmente em qualquer país do bloco socialista onde o regime estivesse ameaçado", "A coexistência pacífica e a redução mútua de ogivas balísticas intercontinentais", "A não intervenção soviética nos movimentos democráticos do Leste Europeu", "O bloqueio econômico total contra a China maoísta após a ruptura sino-soviética"]}, {"q": "Qual batalha de 1683 salvou Viena do cerco otomano graças à carga decisiva da cavalaria polonesa de João III Sobieski?", "a": "Batalha de Kahlenberg (Segundo Cerco de Viena)", "options": ["Batalha de Kahlenberg (Segundo Cerco de Viena)", "Batalha de Mohács", "Batalha de Lepanto", "Batalha de Zenta"]}]}}}, "literatura": {"title": "Literatura", "subtitle": "Autores Clássicos, Brasileiros & Citações", "icon": "book-open", "modes": {"autores": {"title": "Quem é esse autor?", "type": "image", "prompt": "Quem é esse autor?", "items": [{"name": "William Shakespeare", "wiki": "William_Shakespeare", "options": ["William Shakespeare", "Christopher Marlowe", "Charles Dickens", "Oscar Wilde"]}, {"name": "Machado de Assis", "wiki": "Machado_de_Assis", "options": ["Machado de Assis", "José de Alencar", "Lima Barreto", "Euclides da Cunha"]}, {"name": "Clarice Lispector", "wiki": "Clarice_Lispector", "options": ["Clarice Lispector", "Cecília Meireles", "Rachel de Queiroz", "Lygia Fagundes Telles"]}, {"name": "Edgar Allan Poe", "wiki": "Edgar_Allan_Poe", "options": ["Edgar Allan Poe", "H. P. Lovecraft", "Nathaniel Hawthorne", "Mark Twain"]}, {"name": "Fiódor Dostoiévski", "wiki": "Fyodor_Dostoevsky", "options": ["Fiódor Dostoiévski", "Liev Tolstói", "Anton Tchekhov", "Nikolai Gogol"]}, {"name": "Franz Kafka", "wiki": "Franz_Kafka", "options": ["Franz Kafka", "Thomas Mann", "Hermann Hesse", "Stefan Zweig"]}, {"name": "Jane Austen", "wiki": "Jane_Austen", "options": ["Jane Austen", "Charlotte Brontë", "Emily Brontë", "Mary Shelley"]}, {"name": "Carlos Drummond de Andrade", "wiki": "Carlos_Drummond_de_Andrade", "options": ["Carlos Drummond de Andrade", "Manuel Bandeira", "Vinicius de Moraes", "João Cabral de Melo Neto"]}, {"name": "Liev Tolstói", "wiki": "Leo_Tolstoy", "options": ["Liev Tolstói", "Fiódor Dostoiévski", "Ivan Turguêniev", "Maksim Górki"]}, {"name": "Gabriel García Márquez", "wiki": "Gabriel_García_Márquez", "options": ["Gabriel García Márquez", "Jorge Luis Borges", "Mario Vargas Llosa", "Julio Cortázar"]}, {"name": "Dante Alighieri", "wiki": "Dante_Alighieri", "options": ["Dante Alighieri", "Francesco Petrarca", "Giovanni Boccaccio", "Nicolau Maquiavel"]}, {"name": "Oscar Wilde", "wiki": "Oscar_Wilde", "options": ["Oscar Wilde", "Lord Byron", "George Bernard Shaw", "Arthur Conan Doyle"]}, {"name": "Jorge Amado", "wiki": "Jorge_Amado", "options": ["Jorge Amado", "Graciliano Ramos", "Érico Veríssimo", "José Lins do Rego"]}, {"name": "Victor Hugo", "wiki": "Victor_Hugo", "options": ["Victor Hugo", "Alexandre Dumas", "Honoré de Balzac", "Émile Zola"]}, {"name": "Miguel de Cervantes", "wiki": "Miguel_de_Cervantes", "options": ["Miguel de Cervantes", "Lope de Vega", "Calderón de la Barca", "Luís de Camões"]}, {"name": "Fernando Pessoa", "wiki": "Fernando_Pessoa", "options": ["Fernando Pessoa", "Eça de Queirós", "José Saramago", "Luís de Camões"]}, {"name": "George Orwell", "wiki": "George_Orwell", "options": ["George Orwell", "Aldous Huxley", "Ray Bradbury", "H. G. Wells"]}, {"name": "Ernest Hemingway", "wiki": "Ernest_Hemingway", "options": ["Ernest Hemingway", "F. Scott Fitzgerald", "William Faulkner", "John Steinbeck"]}, {"name": "Virginia Woolf", "wiki": "Virginia_Woolf", "options": ["Virginia Woolf", "Sylvia Plath", "Agatha Christie", "Simone de Beauvoir"]}, {"name": "Guimarães Rosa", "wiki": "João_Guimarães_Rosa", "options": ["Guimarães Rosa", "Graciliano Ramos", "Ariano Suassuna", "Mário de Andrade"]}, {"name": "Charles Dickens", "wiki": "Charles_Dickens", "options": ["Charles Dickens", "Thomas Hardy", "Robert Louis Stevenson", "Lewis Carroll"]}, {"name": "Robert Louis Stevenson", "wiki": "Robert_Louis_Stevenson", "options": ["Robert Louis Stevenson", "Arthur Conan Doyle", "Bram Stoker", "H. G. Wells"]}, {"name": "Jorge Luis Borges", "wiki": "Jorge_Luis_Borges", "options": ["Jorge Luis Borges", "Julio Cortázar", "Octavio Paz", "Pablo Neruda"]}, {"name": "Mark Twain", "wiki": "Mark_Twain", "options": ["Mark Twain", "Walt Whitman", "Herman Melville", "Jack London"]}, {"name": "Albert Camus", "wiki": "Albert_Camus", "options": ["Albert Camus", "Jean-Paul Sartre", "André Malraux", "Antoine de Saint-Exupéry"]}, {"name": "Monteiro Lobato", "wiki": "Monteiro_Lobato", "options": ["Monteiro Lobato", "Olavo Bilac", "Euclides da Cunha", "Machado de Assis"]}, {"name": "Luís de Camões", "wiki": "Luís_de_Camões", "options": ["Luís de Camões", "Miguel de Cervantes", "Gil Vicente", "Padre Antônio Vieira"]}, {"name": "Mary Shelley", "wiki": "Mary_Shelley", "options": ["Mary Shelley", "Jane Austen", "Emily Brontë", "George Eliot"]}, {"name": "Anton Tchekhov", "wiki": "Anton_Chekhov", "options": ["Anton Tchekhov", "Nikolai Gogol", "Aleksandr Púchkin", "Boris Pasternak"]}, {"name": "Graciliano Ramos", "wiki": "Graciliano_Ramos", "options": ["Graciliano Ramos", "José Lins do Rego", "Jorge Amado", "Lima Barreto"]}, {"name": "Honoré de Balzac", "wiki": "Honoré_de_Balzac", "options": ["Honoré de Balzac", "Gustave Flaubert", "Stendhal", "Guy de Maupassant"]}, {"name": "Gustave Flaubert", "wiki": "Gustave_Flaubert", "options": ["Gustave Flaubert", "Émile Zola", "Charles Baudelaire", "Marcel Proust"]}, {"name": "Marcel Proust", "wiki": "Marcel_Proust", "options": ["Marcel Proust", "André Gide", "Paul Valéry", "Stéphane Mallarmé"]}, {"name": "James Joyce", "wiki": "James_Joyce", "options": ["James Joyce", "Samuel Beckett", "W. B. Yeats", "Oscar Wilde"]}, {"name": "Cecília Meireles", "wiki": "Cecília_Meireles", "options": ["Cecília Meireles", "Clarice Lispector", "Cora Coralina", "Adélia Prado"]}, {"name": "Lima Barreto", "wiki": "Lima_Barreto", "options": ["Lima Barreto", "Cruz e Sousa", "Machado de Assis", "Euclides da Cunha"]}, {"name": "Charles Baudelaire", "wiki": "Charles_Baudelaire", "options": ["Charles Baudelaire", "Arthur Rimbaud", "Paul Verlaine", "Stéphane Mallarmé"]}, {"name": "Johann Wolfgang von Goethe", "wiki": "Johann_Wolfgang_von_Goethe", "options": ["Johann Wolfgang von Goethe", "Friedrich Schiller", "Heinrich Heine", "Thomas Mann"]}, {"name": "José Saramago", "wiki": "José_Saramago", "options": ["José Saramago", "Eça de Queirós", "Fernando Pessoa", "António Lobo Antunes"]}, {"name": "F. Scott Fitzgerald", "wiki": "F._Scott_Fitzgerald", "options": ["F. Scott Fitzgerald", "Ernest Hemingway", "T. S. Eliot", "William Faulkner"]}, {"name": "Hermann Hesse", "wiki": "Hermann_Hesse", "options": ["Hermann Hesse", "Thomas Mann", "Rainer Maria Rilke", "Stefan Zweig"]}, {"name": "Thomas Mann", "wiki": "Thomas_Mann", "options": ["Thomas Mann", "Hermann Hesse", "Bertolt Brecht", "Günter Grass"]}, {"name": "Manuel Bandeira", "wiki": "Manuel_Bandeira", "options": ["Manuel Bandeira", "Mário de Andrade", "Oswald de Andrade", "Carlos Drummond de Andrade"]}, {"name": "Euclides da Cunha", "wiki": "Euclides_da_Cunha", "options": ["Euclides da Cunha", "Monteiro Lobato", "Rui Barbosa", "Aluísio Azevedo"]}, {"name": "Aleksandr Púchkin", "wiki": "Alexander_Pushkin", "options": ["Aleksandr Púchkin", "Mikhail Lérmontov", "Nikolai Gogol", "Ivan Turguêniev"]}, {"name": "Herman Melville", "wiki": "Herman_Melville", "options": ["Herman Melville", "Nathaniel Hawthorne", "Walt Whitman", "Henry David Thoreau"]}, {"name": "Walt Whitman", "wiki": "Walt_Whitman", "options": ["Walt Whitman", "Ralph Waldo Emerson", "Henry Wadsworth Longfellow", "Robert Frost"]}, {"name": "Eça de Queirós", "wiki": "José_Maria_de_Eça_de_Queirós", "options": ["Eça de Queirós", "Camilo Castelo Branco", "Almeida Garrett", "Fernando Pessoa"]}, {"name": "Julio Cortázar", "wiki": "Julio_Cortázar", "options": ["Julio Cortázar", "Jorge Luis Borges", "Ernesto Sabato", "Roberto Bolaño"]}, {"name": "Ariano Suassuna", "wiki": "Ariano_Suassuna", "options": ["Ariano Suassuna", "Guimarães Rosa", "João Cabral de Melo Neto", "Jorge Amado"]}]}, "citacoes": {"title": "Quem é o autor dessa frase/trecho?", "type": "quote", "prompt": "Quem é o autor dessa frase/trecho?", "items": [{"quote": "Há mais coisas entre o céu e a terra do que sonha a nossa filosofia.", "author": "William Shakespeare", "options": ["William Shakespeare", "Dante Alighieri", "Johann Wolfgang von Goethe", "Oscar Wilde"]}, {"quote": "Não tive filhos, não transmiti a nenhuma criatura o legado da nossa miséria.", "author": "Machado de Assis", "options": ["Machado de Assis", "Graciliano Ramos", "Lima Barreto", "Eça de Queirós"]}, {"quote": "Liberdade é pouco. O que eu desejo ainda não tem nome.", "author": "Clarice Lispector", "options": ["Clarice Lispector", "Cecília Meireles", "Virginia Woolf", "Simone de Beauvoir"]}, {"quote": "A consciência faz de todos nós covardes.", "author": "William Shakespeare", "options": ["William Shakespeare", "Fiódor Dostoiévski", "Edgar Allan Poe", "Victor Hugo"]}, {"quote": "Todas as famílias felizes se parecem, cada família infeliz é infeliz à sua maneira.", "author": "Liev Tolstói", "options": ["Liev Tolstói", "Fiódor Dostoiévski", "Anton Tchekhov", "Honoré de Balzac"]}, {"quote": "O correr da vida embrulha tudo, a vida é assim: esquenta e esfria, aperta e daí afrouxa, sossega e depois desinquieta. O que ela quer da gente é coragem.", "author": "Guimarães Rosa", "options": ["Guimarães Rosa", "Machado de Assis", "Jorge Amado", "Euclides da Cunha"]}, {"quote": "Guardai-vos do ciúme; é o monstro de olhos verdes.", "author": "William Shakespeare", "options": ["William Shakespeare", "Miguel de Cervantes", "Lord Byron", "Oscar Wilde"]}, {"quote": "No meio do caminho tinha uma pedra / tinha uma pedra no meio do caminho.", "author": "Carlos Drummond de Andrade", "options": ["Carlos Drummond de Andrade", "Manuel Bandeira", "Mário de Andrade", "João Cabral de Melo Neto"]}, {"quote": "Tudo vale a pena se a alma não é pequena.", "author": "Fernando Pessoa", "options": ["Fernando Pessoa", "Luís de Camões", "José Saramago", "Eça de Queirós"]}, {"quote": "Deixai toda esperança, vós que entrais.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "William Shakespeare", "John Milton", "Virgílio"]}, {"quote": "A lembrança do bem perdido dói mais do que qualquer sofrimento presente.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "Francesco Petrarca", "William Shakespeare", "Lord Byron"]}, {"quote": "A vida é uma sombra que passa, um pobre ator que se pavoneia por uma hora no palco.", "author": "William Shakespeare", "options": ["William Shakespeare", "Victor Hugo", "Oscar Wilde", "Miguel de Cervantes"]}, {"quote": "Se dormisse, ou mesmo se cochilasse por um instante na cadeira, era sempre Hyde que acordava.", "author": "Robert Louis Stevenson", "options": ["Robert Louis Stevenson", "Edgar Allan Poe", "Bram Stoker", "Mary Shelley"]}, {"quote": "Há acordes no coração dos mais inconsequentes que não podem ser tocados sem emoção.", "author": "Edgar Allan Poe", "options": ["Edgar Allan Poe", "Charles Baudelaire", "Oscar Wilde", "Nathaniel Hawthorne"]}, {"quote": "'Como vou saber se completei a minha missão?' A resposta: 'Se você ainda respira é porque ainda não terminou'.", "author": "Richard Bach", "options": ["Richard Bach", "Antoine de Saint-Exupéry", "Hermann Hesse", "Paulo Coelho"]}, {"quote": "Quem mente com a língua, mente com a alma.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "Fiódor Dostoiévski", "Liev Tolstói", "Victor Hugo"]}, {"quote": "Fora, mancha maldita!", "author": "William Shakespeare", "options": ["William Shakespeare", "Edgar Allan Poe", "Robert Louis Stevenson", "Charles Dickens"]}, {"quote": "O sertão está em toda parte.", "author": "Guimarães Rosa", "options": ["Guimarães Rosa", "Euclides da Cunha", "Graciliano Ramos", "Ariano Suassuna"]}, {"quote": "Ao vencedor, as batatas!", "author": "Machado de Assis", "options": ["Machado de Assis", "Lima Barreto", "Eça de Queirós", "Monteiro Lobato"]}, {"quote": "Todos os animais são iguais, mas alguns animais são mais iguais que os outros.", "author": "George Orwell", "options": ["George Orwell", "Aldous Huxley", "Franz Kafka", "Ray Bradbury"]}, {"quote": "A memória sangra quando se recorda do que nunca mais se terá.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "Edgar Allan Poe", "Victor Hugo", "Marcel Proust"]}, {"quote": "Mais do que a dor, a vergonha consome a alma.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "Fiódor Dostoiévski", "Albert Camus", "Franz Kafka"]}, {"quote": "A fama é o último desejo dos que morrem.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "William Shakespeare", "Luís de Camões", "Lord Byron"]}, {"quote": "A ambição desmedida, que salta além do alvo.", "author": "William Shakespeare", "options": ["William Shakespeare", "Christopher Marlowe", "Honoré de Balzac", "Stendhal"]}, {"quote": "O sangue chama por mais sangue.", "author": "William Shakespeare", "options": ["William Shakespeare", "Edgar Allan Poe", "Fiódor Dostoiévski", "Alexandre Dumas"]}, {"quote": "Aquela criança do Inferno não possuía nada de humano; nada vivia nele a não ser medo e ódio.", "author": "Robert Louis Stevenson", "options": ["Robert Louis Stevenson", "Mary Shelley", "Bram Stoker", "Charles Dickens"]}, {"quote": "E estes — os sonhos — contorciam-se dentro e fora dos cômodos, matizados por suas cores, parecendo ecoar em seus passos a louca música da orquestra.", "author": "Edgar Allan Poe", "options": ["Edgar Allan Poe", "H. P. Lovecraft", "Charles Baudelaire", "Oscar Wilde"]}, {"quote": "A beleza salvará o mundo.", "author": "Fiódor Dostoiévski", "options": ["Fiódor Dostoiévski", "Liev Tolstói", "Oscar Wilde", "John Keats"]}, {"quote": "Posso resistir a tudo, menos à tentação.", "author": "Oscar Wilde", "options": ["Oscar Wilde", "Lord Byron", "George Bernard Shaw", "F. Scott Fitzgerald"]}, {"quote": "Não sou nada. Nunca serei nada. Não posso querer ser nada. À parte isso, tenho em mim todos os sonhos do mundo.", "author": "Fernando Pessoa", "options": ["Fernando Pessoa", "Carlos Drummond de Andrade", "Manuel Bandeira", "Mário de Sá-Carneiro"]}, {"quote": "A língua trai, o rosto mente, o coração planeja.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "William Shakespeare", "Nicolau Maquiavel", "Honoré de Balzac"]}, {"quote": "A fraqueza, teu nome é mulher.", "author": "William Shakespeare", "options": ["William Shakespeare", "Oscar Wilde", "Gustave Flaubert", "Liev Tolstói"]}, {"quote": "Quando amo, amo até o fim.", "author": "William Shakespeare", "options": ["William Shakespeare", "Emily Brontë", "Jane Austen", "Victor Hugo"]}, {"quote": "Despede-te da mente tranquila.", "author": "William Shakespeare", "options": ["William Shakespeare", "Edgar Allan Poe", "Fiódor Dostoiévski", "Franz Kafka"]}, {"quote": "Existem dois esquadrões entre nós — os leões e os cordeiros. Se você é cordeiro, haverá de se deitar nessas mesas; se é leão, viverá e conduzirá o cavalo...", "author": "Robert Louis Stevenson", "options": ["Robert Louis Stevenson", "Jack London", "Herman Melville", "Joseph Conrad"]}, {"quote": "A maioria dos homens trazia janelas no peito...", "author": "Edgar Allan Poe", "options": ["Edgar Allan Poe", "Arthur Conan Doyle", "G. K. Chesterton", "Charles Dickens"]}, {"quote": "Quanto mais se sobe, mais se vê.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "Johann Wolfgang von Goethe", "Richard Bach", "Victor Hugo"]}, {"quote": "Todos os pecados nascem do amor desordenado.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "Fiódor Dostoiévski", "Graham Greene", "Georges Bernanos"]}, {"quote": "Se você acha que a instrução é cara, experimente a ignorância.", "author": "Benjamin Franklin", "options": ["Benjamin Franklin", "Mark Twain", "Monteiro Lobato", "George Bernard Shaw"]}, {"quote": "Renda-se, como eu me rendi. Mergulhe no que você não conhece como eu mergulhei.", "author": "Clarice Lispector", "options": ["Clarice Lispector", "Virginia Woolf", "Cecília Meireles", "Lygia Fagundes Telles"]}, {"quote": "O fogo purifica, não consome.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "William Blake", "T. S. Eliot", "Johann Wolfgang von Goethe"]}, {"quote": "Pouco amor gera pouco mérito.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "Francesco Petrarca", "Luís de Camões", "Miguel de Cervantes"]}, {"quote": "Ver é amar, e amar é compreender.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "Victor Hugo", "Liev Tolstói", "Hermann Hesse"]}, {"quote": "Certamente, se você começar pelo degrau mais baixo, será ainda mais fácil chegar ao topo.", "author": "Benjamin Franklin", "options": ["Benjamin Franklin", "Charles Dickens", "Honoré de Balzac", "Mark Twain"]}, {"quote": "Um livro deve ser o machado que quebra o mar gelado dentro de nós.", "author": "Franz Kafka", "options": ["Franz Kafka", "Fiódor Dostoiévski", "Albert Camus", "Marcel Proust"]}, {"quote": "Cada pessoa que passa em nossa vida passa sozinha, porque cada pessoa é única e nenhuma substitui a outra.", "author": "Jorge Luis Borges", "options": ["Jorge Luis Borges", "Julio Cortázar", "Gabriel García Márquez", "Octavio Paz"]}, {"quote": "A verdadeira viagem de descobrimento não consiste em procurar novas paisagens, mas em ter novos olhos.", "author": "Marcel Proust", "options": ["Marcel Proust", "Virginia Woolf", "James Joyce", "André Gide"]}, {"quote": "O sertão é do tamanho do mundo.", "author": "Guimarães Rosa", "options": ["Guimarães Rosa", "Euclides da Cunha", "Graciliano Ramos", "José Lins do Rego"]}, {"quote": "Vou-me embora pra Pasárgada / Lá sou amigo do rei.", "author": "Manuel Bandeira", "options": ["Manuel Bandeira", "Carlos Drummond de Andrade", "Mário de Andrade", "Vinicius de Moraes"]}, {"quote": "Se você quer ser universal, comece por pintar a sua aldeia.", "author": "Liev Tolstói", "options": ["Liev Tolstói", "Anton Tchekhov", "Nikolai Gogol", "Ivan Turguêniev"]}, {"quote": "Todo o bem que existe procede do Uno.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "John Milton", "William Blake", "T. S. Eliot"]}, {"quote": "O intelecto humano não alcança sem a luz divina.", "author": "Dante Alighieri", "options": ["Dante Alighieri", "Luís de Camões", "Calderón de la Barca", "Lope de Vega"]}, {"quote": "A felicidade humana não é fruto de grandes e raras tiradas de sorte, mas sim das pequenas conquistas do dia a dia.", "author": "Benjamin Franklin", "options": ["Benjamin Franklin", "Jane Austen", "Charles Dickens", "Mark Twain"]}, {"quote": "Veja como poucos são aqueles que neste mundo habitado reconhecem a própria felicidade, ou que, dela sabedores de fato a procuram.", "author": "Benjamin Franklin", "options": ["Benjamin Franklin", "Voltaire", "Miguel de Cervantes", "Jonathan Swift"]}, {"quote": "Matar um homem não é defender uma doutrina, é matar um homem.", "author": "Stefan Zweig", "options": ["Stefan Zweig", "Thomas Mann", "Hermann Hesse", "Albert Camus"]}, {"quote": "O homem é a única criatura que se recusa a ser o que é.", "author": "Albert Camus", "options": ["Albert Camus", "Franz Kafka", "Fiódor Dostoiévski", "Samuel Beckett"]}, {"quote": "Não há fato eterno, como não há verdade absoluta — tudo na literatura é espelho partido.", "author": "Jorge Luis Borges", "options": ["Jorge Luis Borges", "Julio Cortázar", "Fernando Pessoa", "Italo Calvino"]}, {"quote": "Amor é fogo que arde sem se ver; é ferida que dói, e não se sente.", "author": "Luís de Camões", "options": ["Luís de Camões", "Fernando Pessoa", "Florbela Espanca", "Francesco Petrarca"]}, {"quote": "O que não se pode dizer, não se pode calar — escreve-se.", "author": "Clarice Lispector", "options": ["Clarice Lispector", "Virginia Woolf", "Cecília Meireles", "Hilda Hilst"]}, {"quote": "O sertanejo é, antes de tudo, um forte.", "author": "Euclides da Cunha", "options": ["Euclides da Cunha", "Guimarães Rosa", "Graciliano Ramos", "Ariano Suassuna"]}]}}}, "filosofia": {"title": "Filosofia", "subtitle": "Pensadores, Aforismos & Questões Profundas", "icon": "scroll", "modes": {"filosofos": {"title": "Quem é esse filósofo?", "type": "image", "prompt": "Quem é esse filósofo?", "items": [{"name": "Sócrates", "wiki": "Socrates", "options": ["Sócrates", "Platão", "Aristóteles", "Diógenes"]}, {"name": "Platão", "wiki": "Plato", "options": ["Platão", "Aristóteles", "Sócrates", "Pitágoras"]}, {"name": "Aristóteles", "wiki": "Aristotle", "options": ["Aristóteles", "Platão", "Epicuro", "Zenão de Cítio"]}, {"name": "Friedrich Nietzsche", "wiki": "Friedrich_Nietzsche", "options": ["Friedrich Nietzsche", "Arthur Schopenhauer", "Søren Kierkegaard", "Martin Heidegger"]}, {"name": "René Descartes", "wiki": "René_Descartes", "options": ["René Descartes", "Blaise Pascal", "Baruch Spinoza", "Gottfried Wilhelm Leibniz"]}, {"name": "Immanuel Kant", "wiki": "Immanuel_Kant", "options": ["Immanuel Kant", "Georg Wilhelm Friedrich Hegel", "David Hume", "John Locke"]}, {"name": "Jean-Jacques Rousseau", "wiki": "Jean-Jacques_Rousseau", "options": ["Jean-Jacques Rousseau", "Voltaire", "Montesquieu", "Denis Diderot"]}, {"name": "Voltaire", "wiki": "Voltaire", "options": ["Voltaire", "Jean-Jacques Rousseau", "Montesquieu", "Thomas Paine"]}, {"name": "Karl Marx", "wiki": "Karl_Marx", "options": ["Karl Marx", "Friedrich Engels", "Georg Wilhelm Friedrich Hegel", "Ludwig Feuerbach"]}, {"name": "Jean-Paul Sartre", "wiki": "Jean-Paul_Sartre", "options": ["Jean-Paul Sartre", "Albert Camus", "Michel Foucault", "Maurice Merleau-Ponty"]}, {"name": "Nicolau Maquiavel", "wiki": "Niccolò_Machiavelli", "options": ["Nicolau Maquiavel", "Thomas Hobbes", "Erasmo de Roterdã", "Francis Bacon"]}, {"name": "Thomas Hobbes", "wiki": "Thomas_Hobbes", "options": ["Thomas Hobbes", "John Locke", "Francis Bacon", "David Hume"]}, {"name": "John Locke", "wiki": "John_Locke", "options": ["John Locke", "Thomas Hobbes", "George Berkeley", "David Hume"]}, {"name": "Arthur Schopenhauer", "wiki": "Arthur_Schopenhauer", "options": ["Arthur Schopenhauer", "Friedrich Nietzsche", "Immanuel Kant", "Georg Wilhelm Friedrich Hegel"]}, {"name": "Sêneca", "wiki": "Seneca_the_Younger", "options": ["Sêneca", "Marco Aurélio", "Epicteto", "Cícero"]}, {"name": "Marco Aurélio", "wiki": "Marcus_Aurelius", "options": ["Marco Aurélio", "Sêneca", "Adriano", "Antonino Pio"]}, {"name": "Confúcio", "wiki": "Confucius", "options": ["Confúcio", "Lao Tsé", "Mêncio", "Sun Tzu"]}, {"name": "Simone de Beauvoir", "wiki": "Simone_de_Beauvoir", "options": ["Simone de Beauvoir", "Hannah Arendt", "Judith Butler", "Ayn Rand"]}, {"name": "Hannah Arendt", "wiki": "Hannah_Arendt", "options": ["Hannah Arendt", "Simone de Beauvoir", "Rosa Luxemburgo", "Edith Stein"]}, {"name": "Montesquieu", "wiki": "Montesquieu", "options": ["Montesquieu", "Voltaire", "Denis Diderot", "Jean-Jacques Rousseau"]}, {"name": "Baruch Spinoza", "wiki": "Baruch_Spinoza", "options": ["Baruch Spinoza", "René Descartes", "Gottfried Wilhelm Leibniz", "John Locke"]}, {"name": "David Hume", "wiki": "David_Hume", "options": ["David Hume", "Adam Smith", "John Locke", "Jeremy Bentham"]}, {"name": "Georg Wilhelm Friedrich Hegel", "wiki": "Georg_Wilhelm_Friedrich_Hegel", "options": ["Georg Wilhelm Friedrich Hegel", "Immanuel Kant", "Johann Gottlieb Fichte", "Friedrich Schelling"]}, {"name": "Santo Agostinho", "wiki": "Augustine_of_Hippo", "options": ["Santo Agostinho", "São Tomás de Aquino", "Santo Anselmo", "Boécio"]}, {"name": "São Tomás de Aquino", "wiki": "Thomas_Aquinas", "options": ["São Tomás de Aquino", "Santo Agostinho", "Guilherme de Ockham", "Duns Scotus"]}, {"name": "Francis Bacon", "wiki": "Francis_Bacon", "options": ["Francis Bacon", "Thomas Hobbes", "René Descartes", "Thomas More"]}, {"name": "Denis Diderot", "wiki": "Denis_Diderot", "options": ["Denis Diderot", "Jean le Rond d'Alembert", "Voltaire", "Montesquieu"]}, {"name": "Søren Kierkegaard", "wiki": "Søren_Kierkegaard", "options": ["Søren Kierkegaard", "Friedrich Nietzsche", "Arthur Schopenhauer", "Edmund Husserl"]}, {"name": "Michel Foucault", "wiki": "Michel_Foucault", "options": ["Michel Foucault", "Jacques Derrida", "Gilles Deleuze", "Jean-Paul Sartre"]}, {"name": "Epicuro", "wiki": "Epicurus", "options": ["Epicuro", "Zenão de Cítio", "Demócrito", "Heráclito"]}, {"name": "Gottfried Wilhelm Leibniz", "wiki": "Gottfried_Wilhelm_Leibniz", "options": ["Gottfried Wilhelm Leibniz", "Baruch Spinoza", "René Descartes", "Isaac Newton"]}, {"name": "Blaise Pascal", "wiki": "Blaise_Pascal", "options": ["Blaise Pascal", "René Descartes", "Pierre de Fermat", "Nicolas Malebranche"]}, {"name": "Ludwig Wittgenstein", "wiki": "Ludwig_Wittgenstein", "options": ["Ludwig Wittgenstein", "Bertrand Russell", "Karl Popper", "Martin Heidegger"]}, {"name": "Martin Heidegger", "wiki": "Martin_Heidegger", "options": ["Martin Heidegger", "Edmund Husserl", "Hans-Georg Gadamer", "Jean-Paul Sartre"]}, {"name": "Bertrand Russell", "wiki": "Bertrand_Russell", "options": ["Bertrand Russell", "Ludwig Wittgenstein", "G. E. Moore", "Alfred North Whitehead"]}, {"name": "Ludwig von Mises", "wiki": "Ludwig_von_Mises", "options": ["Ludwig von Mises", "Friedrich Hayek", "Carl Menger", "Murray Rothbard"]}, {"name": "Diógenes de Sinope", "wiki": "Diogenes", "options": ["Diógenes de Sinope", "Sócrates", "Antístenes", "Crates de Tebas"]}, {"name": "Heráclito", "wiki": "Heraclitus", "options": ["Heráclito", "Parmênides", "Tales de Mileto", "Demócrito"]}, {"name": "Erasmo de Roterdã", "wiki": "Erasmus", "options": ["Erasmo de Roterdã", "Thomas More", "Nicolau Maquiavel", "Martinho Lutero"]}, {"name": "Adam Smith", "wiki": "Adam_Smith", "options": ["Adam Smith", "David Hume", "David Ricardo", "John Stuart Mill"]}, {"name": "Karl Popper", "wiki": "Karl_Popper", "options": ["Karl Popper", "Thomas Kuhn", "Imre Lakatos", "Ludwig Wittgenstein"]}, {"name": "Friedrich Hayek", "wiki": "Friedrich_Hayek", "options": ["Friedrich Hayek", "Ludwig von Mises", "Milton Friedman", "Karl Popper"]}, {"name": "John Stuart Mill", "wiki": "John_Stuart_Mill", "options": ["John Stuart Mill", "Jeremy Bentham", "Adam Smith", "Herbert Spencer"]}, {"name": "Edmund Husserl", "wiki": "Edmund_Husserl", "options": ["Edmund Husserl", "Martin Heidegger", "Max Scheler", "Maurice Merleau-Ponty"]}, {"name": "Jacques Derrida", "wiki": "Jacques_Derrida", "options": ["Jacques Derrida", "Michel Foucault", "Roland Barthes", "Jean Baudrillard"]}, {"name": "Gilles Deleuze", "wiki": "Gilles_Deleuze", "options": ["Gilles Deleuze", "Félix Guattari", "Michel Foucault", "Jacques Lacan"]}, {"name": "Demócrito", "wiki": "Democritus", "options": ["Demócrito", "Epicuro", "Anaxágoras", "Empédocles"]}, {"name": "Cícero", "wiki": "Cicero", "options": ["Cícero", "Sêneca", "Quintiliano", "Catão, o Jovem"]}, {"name": "Thomas More", "wiki": "Thomas_More", "options": ["Thomas More", "Erasmo de Roterdã", "Francis Bacon", "John Locke"]}, {"name": "Ayn Rand", "wiki": "Ayn_Rand", "options": ["Ayn Rand", "Simone de Beauvoir", "Hannah Arendt", "Ludwig von Mises"]}]}, "citacoes": {"title": "Quem é o autor dessa frase/trecho?", "type": "quote", "prompt": "Quem é o autor dessa frase/trecho?", "items": [{"quote": "Só sei que nada sei.", "author": "Sócrates", "options": ["Sócrates", "Platão", "Aristóteles", "Diógenes de Sinope"]}, {"quote": "Penso, logo existo. (Cogito, ergo sum)", "author": "René Descartes", "options": ["René Descartes", "Blaise Pascal", "Baruch Spinoza", "Immanuel Kant"]}, {"quote": "O homem é o lobo do homem.", "author": "Thomas Hobbes", "options": ["Thomas Hobbes", "Nicolau Maquiavel", "Jean-Jacques Rousseau", "John Locke"]}, {"quote": "O conhecimento é poder.", "author": "Francis Bacon", "options": ["Francis Bacon", "René Descartes", "Voltaire", "Isaac Newton"]}, {"quote": "O homem nasce livre, e por toda parte encontra-se acorrentado.", "author": "Jean-Jacques Rousseau", "options": ["Jean-Jacques Rousseau", "Voltaire", "Montesquieu", "Karl Marx"]}, {"quote": "Conhece-te a ti mesmo.", "author": "Sócrates", "options": ["Sócrates", "Platão", "Tales de Mileto", "Sêneca"]}, {"quote": "O Estado sou eu.", "author": "Luís XIV", "options": ["Luís XIV", "Napoleão Bonaparte", "Nicolau Maquiavel", "Thomas Hobbes"]}, {"quote": "Somos o que fazemos repetidamente. A excelência, portanto, não é um ato, mas um hábito.", "author": "Aristóteles", "options": ["Aristóteles", "Platão", "Sêneca", "Marco Aurélio"]}, {"quote": "O homem é bom por natureza, a sociedade o corrompe.", "author": "Jean-Jacques Rousseau", "options": ["Jean-Jacques Rousseau", "Thomas Hobbes", "Voltaire", "Denis Diderot"]}, {"quote": "A simplicidade é o último grau de sofisticação.", "author": "Leonardo da Vinci", "options": ["Leonardo da Vinci", "Michelangelo", "Aristóteles", "Blaise Pascal"]}, {"quote": "O sol é a sombra de Deus.", "author": "Michelangelo", "options": ["Michelangelo", "Leonardo da Vinci", "São Tomás de Aquino", "Dante Alighieri"]}, {"quote": "O preço que os bons pagam por não se interessarem pela política é serem governados pelos maus.", "author": "Platão", "options": ["Platão", "Aristóteles", "Sócrates", "Cícero"]}, {"quote": "O homem que tenta ser bom o tempo todo está fadado à ruína entre os inúmeros outros que não são bons.", "author": "Nicolau Maquiavel", "options": ["Nicolau Maquiavel", "Thomas Hobbes", "Friedrich Nietzsche", "Voltaire"]}, {"quote": "Aqueles que podem te fazer acreditar em absurdos podem te fazer cometer atrocidades.", "author": "Voltaire", "options": ["Voltaire", "Denis Diderot", "Montesquieu", "Bertrand Russell"]}, {"quote": "A liberdade é o direito de fazer tudo o que as leis permitem.", "author": "Montesquieu", "options": ["Montesquieu", "John Locke", "Jean-Jacques Rousseau", "Voltaire"]}, {"quote": "O corpo é a prisão da alma.", "author": "Platão", "options": ["Platão", "Sócrates", "Santo Agostinho", "René Descartes"]}, {"quote": "A ignorância é a raiz de todos os males.", "author": "Platão", "options": ["Platão", "Sócrates", "Aristóteles", "Confúcio"]}, {"quote": "O ignorante afirma, o sábio duvida, o sensato reflete.", "author": "Aristóteles", "options": ["Aristóteles", "Sócrates", "Sêneca", "René Descartes"]}, {"quote": "Veni, vidi, vici. (Vim, vi, venci.)", "author": "Júlio César", "options": ["Júlio César", "Alexandre, o Grande", "Napoleão Bonaparte", "Marco Antônio"]}, {"quote": "A arte diz o indizível; exprime o inexprimível.", "author": "Leonardo da Vinci", "options": ["Leonardo da Vinci", "Michelangelo", "Arthur Schopenhauer", "Friedrich Nietzsche"]}, {"quote": "O começo da sabedoria é a admissão da própria ignorância.", "author": "Sócrates", "options": ["Sócrates", "Platão", "Aristóteles", "Diógenes de Sinope"]}, {"quote": "A justiça consiste em dar a cada um o que lhe é devido.", "author": "Platão", "options": ["Platão", "Aristóteles", "Cícero", "São Tomás de Aquino"]}, {"quote": "A liberdade de um termina onde começa a do outro.", "author": "Jean-Jacques Rousseau", "options": ["Jean-Jacques Rousseau", "John Stuart Mill", "Montesquieu", "Voltaire"]}, {"quote": "Conquistar a si próprio é a maior das vitórias.", "author": "René Descartes", "options": ["René Descartes", "Platão", "Marco Aurélio", "Sêneca"]}, {"quote": "O preconceito é filho da ignorância.", "author": "Voltaire", "options": ["Voltaire", "Denis Diderot", "Montesquieu", "Francis Bacon"]}, {"quote": "A paixão pela verdade é a única que não produz arrependimento.", "author": "Denis Diderot", "options": ["Denis Diderot", "Voltaire", "Baruch Spinoza", "Immanuel Kant"]}, {"quote": "O conhecimento começa com a curiosidade.", "author": "Leonardo da Vinci", "options": ["Leonardo da Vinci", "Aristóteles", "Francis Bacon", "René Descartes"]}, {"quote": "Os tolos dizem que aprendem pela experiência. Eu prefiro aproveitar a experiência dos outros.", "author": "Otto von Bismarck", "options": ["Otto von Bismarck", "Nicolau Maquiavel", "Winston Churchill", "Napoleão Bonaparte"]}, {"quote": "A verdade é tão preciosa que deveria estar sempre escoltada por mentiras.", "author": "Winston Churchill", "options": ["Winston Churchill", "Nicolau Maquiavel", "Voltaire", "Talleyrand"]}, {"quote": "Deixe a arma e pegue o livro. A pena é mais poderosa do que a espada.", "author": "Carlos Magno", "options": ["Carlos Magno", "Júlio César", "Marco Aurélio", "Francis Bacon"]}, {"quote": "O homem rico pode se dar o luxo de adotar caminhos insensatos por mais tempo que o pobre.", "author": "Ludwig von Mises", "options": ["Ludwig von Mises", "Friedrich Hayek", "Adam Smith", "Karl Marx"]}, {"quote": "Feliz é a nação cujo soberano teme a justiça.", "author": "Montesquieu", "options": ["Montesquieu", "Voltaire", "Platão", "São Tomás de Aquino"]}, {"quote": "Aqueles que buscam apenas aplausos colhem apenas vaidade.", "author": "Voltaire", "options": ["Voltaire", "Arthur Schopenhauer", "Sêneca", "Blaise Pascal"]}, {"quote": "Senhor, proteja-me dos meus amigos, que dos meus inimigos cuido eu.", "author": "Voltaire", "options": ["Voltaire", "Nicolau Maquiavel", "Cardeal Richelieu", "Talleyrand"]}, {"quote": "O propósito da nossa vida é acrescentar valor à vida das pessoas dessa geração e das gerações seguintes.", "author": "Buckminster Fuller", "options": ["Buckminster Fuller", "Albert Einstein", "Bertrand Russell", "John Dewey"]}, {"quote": "Quando eu morrer, deixem minhas mãos fora do caixão, para que todos vejam que vim ao mundo de mãos vazias e de mãos vazias parto.", "author": "Alexandre, o Grande", "options": ["Alexandre, o Grande", "Marco Aurélio", "Sêneca", "Júlio César"]}, {"quote": "Eu não temo um exército de leões comandado por uma ovelha. Temo um exército de ovelhas comandado por um leão.", "author": "Alexandre, o Grande", "options": ["Alexandre, o Grande", "Napoleão Bonaparte", "Júlio César", "Nicolau Maquiavel"]}, {"quote": "Os homens acreditam facilmente naquilo que desejam.", "author": "Júlio César", "options": ["Júlio César", "Francis Bacon", "Nicolau Maquiavel", "Thomas Hobbes"]}, {"quote": "O objetivo de toda boa música é afetar a alma.", "author": "Claudio Monteverdi", "options": ["Claudio Monteverdi", "Johann Sebastian Bach", "Ludwig van Beethoven", "Platão"]}, {"quote": "O amor se deve pôr mais nas obras que nas palavras.", "author": "Inácio de Loyola", "options": ["Inácio de Loyola", "Santo Agostinho", "São Tomás de Aquino", "São Francisco de Assis"]}, {"quote": "Quem para Alexandre, o Grande?", "author": "Friedrich Nietzsche", "options": ["Friedrich Nietzsche", "Arthur Schopenhauer", "Plutarco", "Montesquieu"]}, {"quote": "Tal é o destino de quem abre demais a boca e se coloca à mercê do seu ouvinte.", "author": "Leonardo da Vinci", "options": ["Leonardo da Vinci", "Nicolau Maquiavel", "Baltasar Gracián", "Sêneca"]}, {"quote": "O verdadeiro rei é aquele que se governa a si mesmo antes de governar os outros.", "author": "Carlos Magno", "options": ["Carlos Magno", "Marco Aurélio", "Sêneca", "Platão"]}, {"quote": "Não podemos conhecer a Deus sem também conhecer a nós mesmos.", "author": "João Calvino", "options": ["João Calvino", "Santo Agostinho", "Martinho Lutero", "São Tomás de Aquino"]}, {"quote": "Cantar é orar duas vezes.", "author": "Léonin", "options": ["Léonin", "Santo Agostinho", "Claudio Monteverdi", "Hildegarda de Bingen"]}, {"quote": "Não há nada impossível para aquele que tenta.", "author": "Alexandre, o Grande", "options": ["Alexandre, o Grande", "Júlio César", "Napoleão Bonaparte", "Sêneca"]}, {"quote": "A existência precede a essência.", "author": "Jean-Paul Sartre", "options": ["Jean-Paul Sartre", "Albert Camus", "Martin Heidegger", "Simone de Beauvoir"]}, {"quote": "Aquele que luta com monstros deve acautelar-se para não tornar-se também um monstro.", "author": "Friedrich Nietzsche", "options": ["Friedrich Nietzsche", "Arthur Schopenhauer", "Fiódor Dostoiévski", "Søren Kierkegaard"]}, {"quote": "Não são as coisas que perturbam os homens, mas as opiniões que eles têm sobre as coisas.", "author": "Epicteto", "options": ["Epicteto", "Sêneca", "Marco Aurélio", "Epicuro"]}, {"quote": "Age de tal modo que trates a humanidade, tanto na tua pessoa como na de qualquer outro, sempre como um fim e nunca apenas como um meio.", "author": "Immanuel Kant", "options": ["Immanuel Kant", "Georg Wilhelm Friedrich Hegel", "John Stuart Mill", "Baruch Spinoza"]}, {"quote": "O homem nunca alcança um claro conhecimento de si mesmo sem primeiro contemplar a face de Deus.", "author": "João Calvino", "options": ["João Calvino", "Santo Agostinho", "Blaise Pascal", "Søren Kierkegaard"]}, {"quote": "Toda riqueza sem Deus é pobreza.", "author": "João Calvino", "options": ["João Calvino", "São Tomás de Aquino", "Santo Agostinho", "Erasmo de Roterdã"]}, {"quote": "Cultivar o conhecimento é tão necessário quanto cultivar a terra.", "author": "Carlos Magno", "options": ["Carlos Magno", "Francis Bacon", "John Locke", "Confúcio"]}, {"quote": "A ignorância é o maior inimigo da civilização.", "author": "Carlos Magno", "options": ["Carlos Magno", "Voltaire", "Denis Diderot", "Sócrates"]}, {"quote": "Com este sinal vencerás. (In hoc signo vinces.)", "author": "Constantino, o Grande", "options": ["Constantino, o Grande", "Justiniano I", "Carlos Magno", "Teodósio I"]}, {"quote": "Eu sou quem sou, e não serei menos.", "author": "Marco Antônio", "options": ["Marco Antônio", "Júlio César", "Alexandre, o Grande", "Catão, o Jovem"]}, {"quote": "O inferno são os outros.", "author": "Jean-Paul Sartre", "options": ["Jean-Paul Sartre", "Albert Camus", "Arthur Schopenhauer", "Friedrich Nietzsche"]}, {"quote": "Sobre aquilo de que não se pode falar, deve-se calar.", "author": "Ludwig Wittgenstein", "options": ["Ludwig Wittgenstein", "Bertrand Russell", "Martin Heidegger", "Immanuel Kant"]}, {"quote": "A coruja de Minerva só levanta voo ao entardecer.", "author": "Georg Wilhelm Friedrich Hegel", "options": ["Georg Wilhelm Friedrich Hegel", "Immanuel Kant", "Karl Marx", "Arthur Schopenhauer"]}, {"quote": "Não nascemos mulher: tornamo-nos mulher.", "author": "Simone de Beauvoir", "options": ["Simone de Beauvoir", "Hannah Arendt", "Virginia Woolf", "Judith Butler"]}]}, "geral": {"title": "Filosofia Geral (Avançado)", "type": "question", "prompt": "Filosofia — Conceitos, Sistemas & História", "items": [{"q": "Como morreu o filósofo estoico Sêneca no ano 65 d.C.?", "a": "Foi condenado ao suicídio pelo imperador Nero, cortando os pulsos (e tomando cicuta) após ser acusado de participar da Conspiração de Pisão", "options": ["Foi condenado ao suicídio pelo imperador Nero, cortando os pulsos (e tomando cicuta) após ser acusado de participar da Conspiração de Pisão", "Foi executado na guilhotina durante a Revolução Francesa", "Morreu de pneumonia em Estocolmo após dar aulas matinais à rainha Cristina", "Foi condenado a beber cicuta pelo tribunal democrático de Atenas"]}, {"q": "Qual era o núcleo central da filosofia existencialista de Jean-Paul Sartre?", "a": "A existência precede a essência: o ser humano primeiro existe, sem natureza pré-definida, e é condenado a ser livre e construir seu próprio sentido", "options": ["A existência precede a essência: o ser humano primeiro existe, sem natureza pré-definida, e é condenado a ser livre e construir seu próprio sentido", "O mundo sensível é apenas uma cópia imperfeita do mundo eterno das Ideias", "A história humana é determinada exclusivamente pela luta material entre classes sociais", "A razão pura pode provar matematicamente a existência de Deus e da alma imortal"]}, {"q": "Como surgiu o Iluminismo na Europa dos séculos XVII e XVIII?", "a": "Como um movimento intelectual impulsionado pela Revolução Científica e pelo racionalismo/empirismo, defendendo a razão crítica, a liberdade individual e o combate ao absolutismo e ao dogmatismo", "options": ["Como um movimento intelectual impulsionado pela Revolução Científica e pelo racionalismo/empirismo, defendendo a razão crítica, a liberdade individual e o combate ao absolutismo e ao dogmatismo", "Como uma reação romântica contra a industrialização, exaltando o misticismo medieval", "Como uma escola teológica fundada em Roma para restaurar a autoridade papal após Lutero", "Como uma corrente filosófica grega fundada por Epicuro nos jardins de Atenas"]}, {"q": "Qual método filosófico Sócrates utilizava para ajudar seus interlocutores a 'parir' ideias por meio de perguntas?", "a": "Maiêutica", "options": ["Maiêutica", "Escolástica", "Fenomenologia", "Dialética materialista"]}, {"q": "Na Alegoria da Caverna de Platão, o que representam as sombras projetadas na parede?", "a": "As aparências enganosas do mundo sensível tomadas como realidade pelos ignorantes", "options": ["As aparências enganosas do mundo sensível tomadas como realidade pelos ignorantes", "As verdades eternas e imutáveis do Mundo Inteligível", "As leis justas elaboradas pelos reis-filósofos", "Os instintos inconscientes reprimidos pela civilização"]}, {"q": "Qual é o conceito central da ética de Immanuel Kant que exige agir conforme máximas universalizáveis?", "a": "Imperativo Categórico", "options": ["Imperativo Categórico", "Vontade de Potência", "Contrato Social", "Eudaimonia"]}, {"q": "Para Aristóteles, onde reside a virtude moral (como a coragem ou a generosidade)?", "a": "Na justa medida (mediania) entre dois extremos viciosos: o excesso e a falta", "options": ["Na justa medida (mediania) entre dois extremos viciosos: o excesso e a falta", "Na supressão completa de todas as emoções e desejos corporais", "Na obediência cega às leis positivas decretadas pelo Estado", "Na maximização do prazer sensorial imediato"]}, {"q": "Como morreu Sócrates em 399 a.C. após ser condenado por impiedade e corrupção da juventude?", "a": "Bebendo uma taça de cicuta (veneno) na prisão de Atenas", "options": ["Bebendo uma taça de cicuta (veneno) na prisão de Atenas", "Crucificado pelos generais espartanos após a Guerra do Peloponeso", "Exilado na ilha de Córsega onde morreu de inanição", "Degolado por ordem do rei Filipe II da Macedônia"]}, {"q": "O que significa a 'Dúvida Metódica' proposta por René Descartes?", "a": "Rejeitar provisoriamente tudo o que admita a menor dúvida até encontrar uma verdade absolutamente indubitável (o Cogito)", "options": ["Rejeitar provisoriamente tudo o que admita a menor dúvida até encontrar uma verdade absolutamente indubitável (o Cogito)", "Afirmar que nenhum conhecimento humano é possível em hipótese alguma", "Confiar exclusivamente nos sentidos físicos como fonte segura da verdade", "Substituir toda investigação científica pela leitura literal das Escrituras"]}, {"q": "Qual filósofo grego vivia em um barril (pithos) em Atenas e simbolizava o Cinismo filosófico?", "a": "Diógenes de Sinope", "options": ["Diógenes de Sinope", "Epicuro", "Heráclito", "Zenão de Eleia"]}, {"q": "Qual é a diferença fundamental entre o Estado de Natureza em Thomas Hobbes e em Jean-Jacques Rousseau?", "a": "Para Hobbes é uma 'guerra de todos contra todos' movida pelo medo; para Rousseau o homem natural é pacífico e livre, sendo corrompido pela propriedade e sociedade", "options": ["Para Hobbes é uma 'guerra de todos contra todos' movida pelo medo; para Rousseau o homem natural é pacífico e livre, sendo corrompido pela propriedade e sociedade", "Hobbes defendia a democracia direta absoluta; Rousseau defendia a monarquia absolutista hereditária", "Ambos concordavam que a propriedade privada existia antes de qualquer sociedade humana", "Para Rousseau o homem nasce cruel e egoísta; para Hobbes nasce perfeitamente altruísta"]}, {"q": "O que Friedrich Nietzsche quis dizer com a célebre expressão 'Deus está morto'?", "a": "Que a metafísica tradicional e os valores absolutos cristãos perderam sua força fundadora na modernidade, abrindo risco de niilismo", "options": ["Que a metafísica tradicional e os valores absolutos cristãos perderam sua força fundadora na modernidade, abrindo risco de niilismo", "Que uma divindade física existiu no passado e foi derrotada pela ciência astronômica", "Que o Estado absolutista deveria substituir a religião como objeto de adoração", "Que o budismo zen deveria tornar-se a religião oficial da Europa"]}, {"q": "Qual foi a 'Revolução Copernicana' promovida por Immanuel Kant na teoria do conhecimento?", "a": "Propor que não é nossa mente que se molda passivamente aos objetos, mas os objetos da experiência que se conformam às estruturas a priori do sujeito", "options": ["Propor que não é nossa mente que se molda passivamente aos objetos, mas os objetos da experiência que se conformam às estruturas a priori do sujeito", "Provar que a Terra gira em torno do Sol utilizando apenas silogismos aristotélicos", "Defender que todas as ideias humanas provêm exclusivamente da experiência sensorial (tábula rasa)", "Eliminar toda distinção entre fenômeno e coisa-em-si (númeno)"]}, {"q": "O que caracteriza o Estoicismo fundado por Zenão de Cítio e desenvolvido por Sêneca, Epicteto e Marco Aurélio?", "a": "Viver em harmonia com a razão universal (Logos), distinguindo o que depende de nós (nossos juízos e ações) do que não depende", "options": ["Viver em harmonia com a razão universal (Logos), distinguindo o que depende de nós (nossos juízos e ações) do que não depende", "Buscar o prazer corporal intenso como o bem supremo da existência", "Duvidar de todas as proposições lógicas e suspender qualquer julgamento moral", "Afastar-se da política para fundar comunas agrárias isoladas"]}, {"q": "Como Baruch Spinoza concebia Deus e a Natureza na obra 'Ética'?", "a": "Panteísmo monista ('Deus sive Natura'): Deus e a Natureza são uma única e mesma substância infinita", "options": ["Panteísmo monista ('Deus sive Natura'): Deus e a Natureza são uma única e mesma substância infinita", "Dualismo radical entre mente imaterial e matéria extensa criado por um Deus transcendente", "Ateísmo materialista que nega qualquer ordem racional no universo", "Politeísmo simbólico baseado nas forças arquetípicas da mitologia grega"]}, {"q": "Qual conceito Hannah Arendt cunhou ao cobrir o julgamento de Adolf Eichmann em Jerusalém (1961)?", "a": "A banalidade do mal (crimes monstruosos cometidos por burocratas comuns que renunciam a pensar criticamente)", "options": ["A banalidade do mal (crimes monstruosos cometidos por burocratas comuns que renunciam a pensar criticamente)", "O eterno retorno do mesmo", "A sociedade disciplinar e o panóptico", "O véu da ignorância na justiça distributiva"]}, {"q": "Na filosofia de Arthur Schopenhauer, qual é a essência cega e insaciável subjacente a toda a realidade?", "a": "A Vontade (Wille), fonte de desejo perpétuo e sofrimento", "options": ["A Vontade (Wille), fonte de desejo perpétuo e sofrimento", "O Espírito Absoluto racional", "A Mônada harmônica", "O Átomo indivisível"]}, {"q": "Qual crítica David Hume fez ao princípio de causalidade?", "a": "Não percebemos uma 'conexão necessária' entre causa e efeito, apenas a conjunção constante de eventos que gera um hábito psicológico", "options": ["Não percebemos uma 'conexão necessária' entre causa e efeito, apenas a conjunção constante de eventos que gera um hábito psicológico", "A causalidade é uma ideia inata implantada por Deus na alma humana antes do nascimento", "Toda causa física pode ser deduzida a priori pela lógica matemática pura", "Os efeitos sempre precedem temporalmente suas causas na percepção humana"]}, {"q": "O que é o 'Mito de Sísifo' na filosofia do absurdo de Albert Camus?", "a": "A metáfora da condição humana: o confronto entre nossa busca por sentido e o silêncio irracional do mundo, ao qual devemos responder com revolta e lucidez", "options": ["A metáfora da condição humana: o confronto entre nossa busca por sentido e o silêncio irracional do mundo, ao qual devemos responder com revolta e lucidez", "A prova teológica de que o sofrimento humano será recompensado após a morte", "A defesa do suicídio filosófico como única saída racional diante do absurdo", "A teoria política de que a história avança em ciclos econômicos inevitáveis"]}, {"q": "Qual obra de São Tomás de Aquino sintetiza a filosofia aristotélica com a teologia cristã e apresenta as 'Cinco Vias' para provar a existência de Deus?", "a": "Suma Teológica", "options": ["Suma Teológica", "A Cidade de Deus", "Confissões", "Proslogion"]}, {"q": "Qual é a estrutura da dialética de Georg Wilhelm Friedrich Hegel?", "a": "O movimento pelo qual uma ideia (tese) gera sua própria contradição (antítese), superando-se numa unidade superior (síntese / Aufhebung)", "options": ["O movimento pelo qual uma ideia (tese) gera sua própria contradição (antítese), superando-se numa unidade superior (síntese / Aufhebung)", "A redução de todos os fenômenos mentais a reações químicas cerebrais", "A separação estanque entre o mundo sensível e o mundo das ideias eternas", "A análise linguística de proposições atômicas verificáveis empiricamente"]}, {"q": "Para Karl Popper, qual é o critério que distingue uma teoria científica de uma pseudociência?", "a": "A falseabilidade (refutabilidade): a possibilidade de ser testada e potencialmente refutada pela experiência", "options": ["A falseabilidade (refutabilidade): a possibilidade de ser testada e potencialmente refutada pela experiência", "O consenso unânime da comunidade acadêmica em determinado século", "A verificabilidade absoluta e definitiva por indução repetida", "A conformidade com os princípios metafísicos de Aristóteles"]}, {"q": "O que significa o conceito de 'Panóptico' analisado por Michel Foucault em 'Vigiar e Punir'?", "a": "Um modelo arquitetônico e social de vigilância permanente que faz os indivíduos internalizarem a disciplina e o autocontrole", "options": ["Um modelo arquitetônico e social de vigilância permanente que faz os indivíduos internalizarem a disciplina e o autocontrole", "Uma assembleia democrática onde todos os cidadãos têm igual poder de veto", "O estado de contemplação mística alcançado pelo filósofo neoplatônico", "A enciclopédia universal organizada por Diderot e d'Alembert"]}, {"q": "Na filosofia de Martin Heidegger, o que significa o termo 'Dasein' (Ser-aí)?", "a": "O ente que nós mesmos somos, cuja existência se caracteriza por estar lançado no mundo e questionar o sentido do próprio Ser", "options": ["O ente que nós mesmos somos, cuja existência se caracteriza por estar lançado no mundo e questionar o sentido do próprio Ser", "O objeto físico inanimado desprovido de consciência temporal", "A substância divina infinita que cria o universo ex nihilo", "O cálculo utilitarista da maior felicidade para o maior número"]}, {"q": "O que é a 'Praxeologia' desenvolvida por Ludwig von Mises na obra 'Ação Humana'?", "a": "A ciência dedutiva da ação humana propositada, fundamentada no axioma de que os indivíduos agem buscando passar de um estado menos satisfatório para outro mais satisfatório", "options": ["A ciência dedutiva da ação humana propositada, fundamentada no axioma de que os indivíduos agem buscando passar de um estado menos satisfatório para outro mais satisfatório", "O estudo empírico do comportamento condicionado em laboratório por estímulos físicos", "A teoria marxista da mais-valia e da acumulação primitiva de capital", "A análise fenomenológica da percepção estética na arte moderna"]}, {"q": "Qual oposição filosófica marcou os pré-socráticos Heráclito de Éfeso e Parmênides de Eleia?", "a": "Heráclito defendia o devir perpétuo ('tudo flui'); Parmênides afirmava que o Ser é uno, imóvel e imutável, sendo a mudança uma ilusão dos sentidos", "options": ["Heráclito defendia o devir perpétuo ('tudo flui'); Parmênides afirmava que o Ser é uno, imóvel e imutável, sendo a mudança uma ilusão dos sentidos", "Heráclito defendia o atomismo materialista; Parmênides defendia que tudo é feito de água", "Heráclito era discípulo de Platão; Parmênides era mestre de Sócrates", "Ambos negavam a existência da razão (Logos) na compreensão do cosmos"]}, {"q": "O que é o 'Véu da Ignorância' proposto pelo filósofo político John Rawls em 'Uma Teoria da Justiça'?", "a": "Um experimento mental onde os princípios de justiça são escolhidos sem que ninguém saiba sua futura classe social, talentos, gênero ou riqueza", "options": ["Um experimento mental onde os princípios de justiça são escolhidos sem que ninguém saiba sua futura classe social, talentos, gênero ou riqueza", "A censura estatal necessária para manter a estabilidade da república platônica", "A condição pré-racional da humanidade antes da invenção da escrita", "A ilusão ideológica que impede o proletariado de perceber sua exploração"]}, {"q": "Qual é o conceito de 'Má-fé' (mauvaise foi) em Jean-Paul Sartre?", "a": "A autoenganação pela qual o indivíduo nega sua própria liberdade e responsabilidade, fingindo ser uma coisa determinada por papéis ou circunstâncias", "options": ["A autoenganação pela qual o indivíduo nega sua própria liberdade e responsabilidade, fingindo ser uma coisa determinada por papéis ou circunstâncias", "A quebra deliberada de contratos comerciais no mercado livre", "O pecado original herdado pela humanidade segundo Santo Agostinho", "O erro lógico de tirar conclusões gerais a partir de premissas particulares"]}, {"q": "O que são as 'Mônadas' na metafísica de Gottfried Wilhelm Leibniz?", "a": "Substâncias simples, indivisíveis e imateriais, sem 'janelas', que espelham o universo inteiro em uma harmonia preestabelecida por Deus", "options": ["Substâncias simples, indivisíveis e imateriais, sem 'janelas', que espelham o universo inteiro em uma harmonia preestabelecida por Deus", "Partículas materiais indivisíveis que colidem ao acaso no vácuo segundo Demócrito", "As quatro causas aristotélicas que explicam o movimento na natureza", "Os arquétipos inconscientes coletivos descritos por Carl Jung"]}, {"q": "Qual argumento ontológico foi formulado por Santo Anselmo de Cantuária no século XI?", "a": "Deus é 'aquilo do qual nada maior pode ser pensado'; existir na realidade é maior do que existir só no intelecto, logo Deus deve existir", "options": ["Deus é 'aquilo do qual nada maior pode ser pensado'; existir na realidade é maior do que existir só no intelecto, logo Deus deve existir", "Tudo o que se move é movido por outro, exigindo um Primeiro Motor Imóvel", "A ordem complexa do olho humano prova a existência de um relojoeiro divino", "É racional apostar na existência de Deus porque o ganho potencial é infinito"]}, {"q": "Como evoluiu o pensamento de Ludwig Wittgenstein entre o 'Tractatus Logico-Philosophicus' e as 'Investigações Filosóficas'?", "a": "Passou de uma teoria pictórica da linguagem como espelho lógico do mundo para a visão pragmática dos 'jogos de linguagem' definidos pelo uso social", "options": ["Passou de uma teoria pictórica da linguagem como espelho lógico do mundo para a visão pragmática dos 'jogos de linguagem' definidos pelo uso social", "Abandonou o ateísmo analítico para fundar uma teologia escolástica neo-tomista", "Substituiu a lógica matemática pelo existencialismo fenomenológico de Heidegger", "Passou do relativismo cultural para a defesa de uma linguagem perfeita inata"]}, {"q": "O que significa a 'Epoché' (suspensão do juízo) na fenomenologia de Edmund Husserl?", "a": "Colocar 'entre parênteses' nossas crenças naturais sobre a existência do mundo exterior para descrever puramente os fenômenos tais como aparecem à consciência", "options": ["Colocar 'entre parênteses' nossas crenças naturais sobre a existência do mundo exterior para descrever puramente os fenômenos tais como aparecem à consciência", "A aceitação dogmática do senso comum científico sem questionamento filosófico", "A destruição de toda a história da metafísica ocidental por meio da desconstrução", "O estado de ataraxia obtido pela satisfação moderada dos desejos naturais"]}, {"q": "Qual é o argumento de Friedrich Hayek contra o planejamento econômico centralizado ('O Uso do Conhecimento na Sociedade')?", "a": "O conhecimento econômico relevante está disperso entre milhões de indivíduos e é tácito/local, sendo impossível centralizá-lo sem o sistema de preços", "options": ["O conhecimento econômico relevante está disperso entre milhões de indivíduos e é tácito/local, sendo impossível centralizá-lo sem o sistema de preços", "Os planejadores centrais não possuem computadores suficientemente rápidos para calcular equações lineares", "A propriedade privada elimina completamente qualquer risco de crise financeira", "O Estado deve controlar apenas a moeda e os juros, deixando o resto ao acaso"]}, {"q": "O que é o 'Eterno Retorno' na filosofia de Friedrich Nietzsche?", "a": "Um pensamento-teste existencial e cosmológico: viver de tal modo que você desejaria reviver cada instante exato da sua vida infinitas vezes", "options": ["Um pensamento-teste existencial e cosmológico: viver de tal modo que você desejaria reviver cada instante exato da sua vida infinitas vezes", "A reencarnação da alma em corpos superiores conforme o mérito moral", "A repetição cíclica das crises econômicas do capitalismo industrial", "O retorno histórico da humanidade ao estado primitivo anterior à linguagem"]}, {"q": "Qual distinção Aristóteles estabelece entre 'Poiesis' e 'Praxis'?", "a": "Poiesis é a produção técnica cujo fim é um objeto externo à ação; Praxis é a ação ética/política cujo fim reside na própria realização virtuosa do agente", "options": ["Poiesis é a produção técnica cujo fim é um objeto externo à ação; Praxis é a ação ética/política cujo fim reside na própria realização virtuosa do agente", "Poiesis é a contemplação teórica dos astros; Praxis é a escrita de tragédias gregas", "Poiesis pertence aos escravos; Praxis pertence exclusivamente aos deuses olímpicos", "Não há distinção: ambas designam o trabalho manual produtivo na pólis"]}, {"q": "O que é a 'Navalha de Ockham', atribuída ao filósofo franciscano Guilherme de Ockham?", "a": "Um princípio metodológico de parcimônia: 'as entidades não devem ser multiplicadas além da necessidade' (preferir a explicação mais simples)", "options": ["Um princípio metodológico de parcimônia: 'as entidades não devem ser multiplicadas além da necessidade' (preferir a explicação mais simples)", "A refutação lógica de todos os argumentos cosmológicos sobre a criação do mundo", "A tese de que os universais existem realmente separados das coisas individuais", "O método de dividir cada problema em quantas parcelas forem possíveis"]}, {"q": "Na filosofia de Søren Kierkegaard, quais são os três estágios da existência humana?", "a": "Estético (busca do prazer e novidade), Ético (dever e compromisso universal) e Religioso (salto de fé individual diante do paradoxo)", "options": ["Estético (busca do prazer e novidade), Ético (dever e compromisso universal) e Religioso (salto de fé individual diante do paradoxo)", "Teológico, Metafísico e Positivo (lei dos três estados)", "Sensível, Inteligível e Divino", "Tese, Antítese e Síntese"]}, {"q": "Qual crítica Immanuel Kant dirige às provas racionais tradicionais da existência de Deus na 'Crítica da Razão Pura'?", "a": "Que a razão especulativa ultrapassa os limites da experiência possível ao aplicar categorias como causalidade fora do mundo fenomênico, gerando antinomias", "options": ["Que a razão especulativa ultrapassa os limites da experiência possível ao aplicar categorias como causalidade fora do mundo fenomênico, gerando antinomias", "Que a existência de Deus é empiricamente refutada pelas leis da física newtoniana", "Que Deus não possui nenhuma relevância sequer como postulado da razão prática moral", "Que apenas a revelação mística oriental pode demonstrar a existência do absoluto"]}, {"q": "O que significa a 'Aposta de Pascal' nos 'Pensamentos' de Blaise Pascal?", "a": "Um argumento prudencial: dado que a razão não pode provar nem refutar Deus, apostar em Sua existência oferece ganho infinito se Ele existir e perda finita se não existir", "options": ["Um argumento prudencial: dado que a razão não pode provar nem refutar Deus, apostar em Sua existência oferece ganho infinito se Ele existir e perda finita se não existir", "Uma demonstração geométrica rigorosa da imortalidade da alma humana", "Uma crítica ao cálculo de probabilidades aplicado aos jogos de azar", "A defesa de que todas as religiões são igualmente verdadeiras"]}, {"q": "O que Thomas Kuhn define como 'Mudança de Paradigma' em 'A Estrutura das Revoluções Científicas'?", "a": "Uma ruptura revolucionária na qual a ciência normal em crise abandona sua visão de mundo fundamental em favor de um novo modelo incomensurável", "options": ["Uma ruptura revolucionária na qual a ciência normal em crise abandona sua visão de mundo fundamental em favor de um novo modelo incomensurável", "O acúmulo linear e gradual de fatos empíricos sem rupturas conceituais", "A substituição da ciência experimental pela filosofia especulativa pura", "A falsificação imediata de uma teoria por meio de um único experimento isolado"]}, {"q": "Na filosofia de Baruch Spinoza, qual é a diferença entre 'Natura Naturans' e 'Natura Naturata'?", "a": "Natura Naturans é Deus enquanto causa livre e atividade criadora imanente; Natura Naturata é o conjunto infinito dos modos e efeitos que seguem dessa natureza", "options": ["Natura Naturans é Deus enquanto causa livre e atividade criadora imanente; Natura Naturata é o conjunto infinito dos modos e efeitos que seguem dessa natureza", "Natura Naturans é o mundo espiritual dos anjos; Natura Naturata é a matéria pecaminosa", "Natura Naturans é a natureza intocada pelo homem; Natura Naturata é a cultura humana", "Natura Naturans é o passado histórico; Natura Naturata é o futuro indeterminado"]}, {"q": "O que é o 'Problema da Indução' formulado por David Hume?", "a": "A impossibilidade de justificar racionalmente, sem circularidade, que o futuro se assemelhará ao passado ou que casos não observados seguirão os observados", "options": ["A impossibilidade de justificar racionalmente, sem circularidade, que o futuro se assemelhará ao passado ou que casos não observados seguirão os observados", "A dificuldade matemática de provar teoremas por indução finita", "O paradoxo de Zenão sobre Aquiles e a tartaruga no movimento contínuo", "A impossibilidade de deduzir conclusões particulares a partir de premissas universais"]}, {"q": "Qual é a tese central do livro 'O Ser e o Nada' de Jean-Paul Sartre sobre a consciência ('Para-si') e as coisas ('Em-si')?", "a": "O 'Em-si' é pleno, sólido e idêntico a si mesmo; o 'Para-si' (consciência) é marcado pelo nada, pela falta e pela transcendência livre em direção ao futuro", "options": ["O 'Em-si' é pleno, sólido e idêntico a si mesmo; o 'Para-si' (consciência) é marcado pelo nada, pela falta e pela transcendência livre em direção ao futuro", "O 'Para-si' é um objeto material determinado pelas leis da física; o 'Em-si' é Deus", "Ambos são ilusões linguísticas que devem ser dissolvidas pela análise lógica", "O 'Em-si' representa a sociedade comunista; o 'Para-si' representa o Estado burguês"]}, {"q": "O que é o 'Problema de Gettier' na epistemologia contemporânea (1963)?", "a": "Contraexemplos que mostram que uma 'crença verdadeira justificada' pode ocorrer por pura sorte epistêmica e, portanto, não basta para constituir conhecimento", "options": ["Contraexemplos que mostram que uma 'crença verdadeira justificada' pode ocorrer por pura sorte epistêmica e, portanto, não basta para constituir conhecimento", "A prova de que nenhuma crença humana pode jamais ser justificada", "A refutação da teoria da relatividade de Einstein pela mecânica quântica", "O paradoxo lógico do mentiroso formulado por Epimênides"]}, {"q": "Na 'Critique of Pure Reason', o que Kant chama de 'Juízos Sintéticos a Priori'?", "a": "Juízos que ampliam nosso conhecimento (sintéticos) e, ao mesmo tempo, são universais e necessários independentemente da experiência (a priori), como na matemática", "options": ["Juízos que ampliam nosso conhecimento (sintéticos) e, ao mesmo tempo, são universais e necessários independentemente da experiência (a priori), como na matemática", "Juízos meramente tautológicos onde o predicado já está contido no conceito do sujeito", "Observações empíricas contingentes obtidas exclusivamente pelos cinco sentidos", "Dogmas religiosos aceitos pela fé sem qualquer fundamento racional"]}, {"q": "O que significa a 'Différance' na filosofia desconstrutivista de Jacques Derrida?", "a": "O jogo duplo de diferir (ser distinto) e adiar (postergar), mostrando que o significado nunca está totalmente presente, mas remete infinitamente a outros signos", "options": ["O jogo duplo de diferir (ser distinto) e adiar (postergar), mostrando que o significado nunca está totalmente presente, mas remete infinitamente a outros signos", "A igualdade jurídica formal entre todos os cidadãos na democracia liberal", "A síntese dialética final onde todas as contradições históricas são resolvidas", "A intuição intelectual imediata das essências platônicas"]}, {"q": "Qual é a posição do Nominalismo medieval (como em Guilherme de Ockham) na Querela dos Universais?", "a": "Apenas indivíduos singulares existem realmente; os conceitos universais (como 'humanidade' ou 'vermelhidão') são apenas nomes ou signos mentais", "options": ["Apenas indivíduos singulares existem realmente; os conceitos universais (como 'humanidade' ou 'vermelhidão') são apenas nomes ou signos mentais", "Os universais existem como formas eternas separadas num mundo transcendente", "Apenas Deus existe realmente, sendo os indivíduos meras ilusões", "Os universais existem fisicamente dentro de cada átomo material"]}, {"q": "Na ética de Baruch Spinoza, o que são as 'Paixões Alegres' e as 'Paixões Tristes'?", "a": "Afetos que respectivamente aumentam ou diminuem nossa potência de agir (Conatus), sendo a liberdade alcançada ao compreendermos adequadamente nossas causas", "options": ["Afetos que respectivamente aumentam ou diminuem nossa potência de agir (Conatus), sendo a liberdade alcançada ao compreendermos adequadamente nossas causas", "Recompensas e punições distribuídas após a morte conforme o livre-arbítrio absoluto", "Sentimentos irracionais que o sábio deve eliminar cirurgicamente do cérebro", "Instintos biológicos exclusivos dos animais desprovidos de razão"]}, {"q": "O que é o 'Quarto Chinês' proposto por John Searle em 1980?", "a": "Um experimento mental contra a 'IA Forte': manipular símbolos sintáticos conforme regras não gera compreensão semântica nem consciência genuína", "options": ["Um experimento mental contra a 'IA Forte': manipular símbolos sintáticos conforme regras não gera compreensão semântica nem consciência genuína", "Uma prova matemática de que máquinas superarão a inteligência humana até o ano 2000", "Um paradoxo sobre a tradução radical formulado por Willard Van Orman Quine", "Uma crítica política ao autoritarismo maoísta durante a Revolução Cultural"]}, {"q": "Qual conceito Aristóteles utiliza na 'Ética a Nicômaco' para designar a sabedoria prática ou prudência deliberativa?", "a": "Phronesis", "options": ["Phronesis", "Sophia", "Techne", "Episteme"]}]}}}};
 
-    // Estado e Persistência
-    const STORAGE_KEY = 'athenaeum_progress_v1';
-    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"totalHits":0,"totalMisses":0,"completedLevels":{}}');
+    // Persistência: níveis concluídos, placar isolado por quiz e imagens customizadas
+    const STORAGE_KEY = 'athenaeum_progress_v2';
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"completedLevels":{},"quizScores":{},"customImages":{}}');
+    if (!progress.completedLevels) progress.completedLevels = {};
+    if (!progress.quizScores) progress.quizScores = {};
+    if (!progress.customImages) progress.customImages = {};
 
     let state = {
       disciplineKey: null,
@@ -794,19 +983,43 @@
       questionIndex: 0,
       levelHits: 0,
       levelMisses: 0,
-      locked: false
+      locked: false,
+      currentItemKey: null
     };
 
     const imageCache = {};
 
     function saveProgress() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-      updateGlobalHeader();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {
+        console.warn('Armazenamento local cheio:', e);
+      }
     }
 
-    function updateGlobalHeader() {
-      document.getElementById('global-hits').textContent = progress.totalHits;
-      document.getElementById('global-misses').textContent = progress.totalMisses;
+    function getQuizKey() {
+      return `${state.disciplineKey}_${state.modeKey}`;
+    }
+
+    function getQuizScore() {
+      const qKey = getQuizKey();
+      if (!progress.quizScores[qKey]) {
+        progress.quizScores[qKey] = { hits: 0, misses: 0 };
+      }
+      return progress.quizScores[qKey];
+    }
+
+    function updateQuizScoreUI() {
+      const sc = getQuizScore();
+      document.getElementById('quiz-hits').textContent = sc.hits;
+      document.getElementById('quiz-misses').textContent = sc.misses;
+    }
+
+    function resetCurrentQuizScore() {
+      const qKey = getQuizKey();
+      progress.quizScores[qKey] = { hits: 0, misses: 0 };
+      saveProgress();
+      updateQuizScoreUI();
     }
 
     function shuffle(array) {
@@ -818,27 +1031,53 @@
       return arr;
     }
 
-    // Busca imagem oficial via Wikipedia REST API com cache e fallback PT/EN
-    async function fetchWikiImage(wikiSlug) {
-      if (imageCache[wikiSlug]) return imageCache[wikiSlug];
+    // Busca imagem com múltiplas camadas (sem URL quebrada de 640px!)
+    async function resolveQuizImage(item, itemKey, localPathBase) {
+      // 1. Imagem customizada via link ou upload salvo pelo usuário
+      if (progress.customImages[itemKey]) {
+        return progress.customImages[itemKey];
+      }
 
-      const isPt = wikiSlug.startsWith('pt:');
-      const cleanSlug = isPt ? wikiSlug.slice(3) : wikiSlug;
+      if (imageCache[itemKey]) {
+        return imageCache[itemKey];
+      }
+
+      // 2. Verifica se o usuário subiu manualmente na pasta ./imagens/<categoria>/<numero>.jpg (ou .png / .webp)
+      const checkLocalImage = (url) => new Promise((resolve) => {
+        const tester = new Image();
+        tester.onload = () => resolve(url);
+        tester.onerror = () => resolve(null);
+        tester.src = url;
+      });
+
+      for (const ext of ['jpg', 'png', 'webp']) {
+        const localUrl = `${localPathBase}.${ext}`;
+        const foundLocal = await checkLocalImage(localUrl);
+        if (foundLocal) {
+          imageCache[itemKey] = foundLocal;
+          return foundLocal;
+        }
+      }
+
+      // 3. MediaWiki Action API (origin=* habilita CORS em qualquer navegador/GitHub Pages e pithumbsize=500 usa tamanho oficial)
+      const isPt = item.wiki.startsWith('pt:');
+      const cleanSlug = (isPt ? item.wiki.slice(3) : item.wiki).replace(/_/g, ' ');
       const primaryLang = isPt ? 'pt' : 'en';
       const secondaryLang = isPt ? 'en' : 'pt';
 
-      const tryFetch = async (lang, title) => {
+      const fetchFromWikiTitle = async (lang, title) => {
         try {
-          const url = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
-          const res = await fetch(url);
+          const api = `https://${lang}.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail|original&pithumbsize=500&redirects=1&format=json&origin=*&titles=${encodeURIComponent(title)}`;
+          const res = await fetch(api);
           if (!res.ok) return null;
           const data = await res.json();
-          if (data.thumbnail && data.thumbnail.source) {
-            // Aumenta resolução do thumbnail quando possível
-            return data.thumbnail.source.replace(/\/\d+px-/, '/640px-');
-          }
-          if (data.originalimage && data.originalimage.source) {
-            return data.originalimage.source;
+          const pages = data?.query?.pages;
+          if (!pages) return null;
+          for (const pageId of Object.keys(pages)) {
+            if (pageId === '-1') continue;
+            const p = pages[pageId];
+            if (p.thumbnail?.source) return p.thumbnail.source;
+            if (p.original?.source) return p.original.source;
           }
         } catch (e) {
           return null;
@@ -846,13 +1085,62 @@
         return null;
       };
 
-      let imgUrl = await tryFetch(primaryLang, cleanSlug);
+      const fetchFromWikiSearch = async (lang, query) => {
+        try {
+          const api = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=3&prop=pageimages&piprop=thumbnail|original&pithumbsize=500&format=json&origin=*`;
+          const res = await fetch(api);
+          if (!res.ok) return null;
+          const data = await res.json();
+          const pages = data?.query?.pages;
+          if (!pages) return null;
+          const sorted = Object.values(pages).sort((a, b) => (a.index || 99) - (b.index || 99));
+          for (const p of sorted) {
+            if (p.thumbnail?.source) return p.thumbnail.source;
+            if (p.original?.source) return p.original.source;
+          }
+        } catch (e) {
+          return null;
+        }
+        return null;
+      };
+
+      const fetchFromCommons = async (query) => {
+        try {
+          const api = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=3&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*`;
+          const res = await fetch(api);
+          if (!res.ok) return null;
+          const data = await res.json();
+          const pages = data?.query?.pages;
+          if (!pages) return null;
+          const sorted = Object.values(pages).sort((a, b) => (a.index || 99) - (b.index || 99));
+          for (const p of sorted) {
+            const info = p.imageinfo?.[0];
+            if (info?.thumburl) return info.thumburl;
+            if (info?.url && /\.(jpg|jpeg|png|webp)$/i.test(info.url)) return info.url;
+          }
+        } catch (e) {
+          return null;
+        }
+        return null;
+      };
+
+      let imgUrl = await fetchFromWikiTitle(primaryLang, cleanSlug);
+      if (!imgUrl) imgUrl = await fetchFromWikiTitle(secondaryLang, cleanSlug);
       if (!imgUrl) {
-        imgUrl = await tryFetch(secondaryLang, cleanSlug);
+        const searchTerm = item.title ? `${item.title} ${item.artist || ''}` : (item.name || cleanSlug);
+        imgUrl = await fetchFromWikiSearch(primaryLang, searchTerm);
+      }
+      if (!imgUrl) {
+        const searchTermPt = item.title ? `${item.title} ${item.artist || ''}` : (item.name || cleanSlug);
+        imgUrl = await fetchFromWikiSearch('pt', searchTermPt);
+      }
+      if (!imgUrl) {
+        const commonsQuery = item.title ? `${cleanSlug} ${item.artist || ''}` : cleanSlug;
+        imgUrl = await fetchFromCommons(commonsQuery);
       }
 
       if (imgUrl) {
-        imageCache[wikiSlug] = imgUrl;
+        imageCache[itemKey] = imgUrl;
       }
       return imgUrl;
     }
@@ -860,7 +1148,10 @@
     function preloadUpcomingImages(items, startIdx) {
       for (let i = startIdx; i < Math.min(startIdx + 3, items.length); i++) {
         if (items[i] && items[i].wiki) {
-          fetchWikiImage(items[i].wiki).then(url => {
+          const globalIdx = state.levelIndex * 10 + i;
+          const itemKey = `${state.disciplineKey}_${state.modeKey}_${globalIdx}`;
+          const localBase = `imagens/${state.disciplineKey}/${globalIdx + 1}`;
+          resolveQuizImage(items[i], itemKey, localBase).then(url => {
             if (url) {
               const img = new Image();
               img.src = url;
@@ -886,7 +1177,6 @@
       const disc = QUIZ_DATA[disciplineKey];
       const modeKeys = Object.keys(disc.modes);
 
-      // Artes vai direto para o quiz conforme solicitado
       if (modeKeys.length === 1) {
         startQuiz(disciplineKey, modeKeys[0], 0);
         return;
@@ -907,7 +1197,7 @@
         card.innerHTML = `
           <span class="mode-badge">Modo ${idx + 1} • ${totalLevels} Níveis</span>
           <h3>${mode.title}</h3>
-          <p>${mode.items.length} questões organizadas do nível mais acessível ao mais desafiador.</p>
+          <p>${mode.items.length} questões organizadas em níveis progressivos.</p>
         `;
         container.appendChild(card);
       });
@@ -933,6 +1223,7 @@
 
       document.getElementById('quiz-breadcrumb').textContent = `${disc.title} • ${mode.title}`;
 
+      updateQuizScoreUI();
       renderLevelsBar();
       document.getElementById('quiz-active-card').classList.remove('hidden');
       document.getElementById('quiz-summary-card').classList.add('hidden');
@@ -964,11 +1255,13 @@
       const start = state.levelIndex * 10;
       const levelItems = mode.items.slice(start, start + 10);
       const item = levelItems[state.questionIndex];
+      const globalIdx = start + state.questionIndex;
+      const itemKey = `${state.disciplineKey}_${state.modeKey}_${globalIdx}`;
+      state.currentItemKey = itemKey;
 
       document.getElementById('current-level-num').textContent = state.levelIndex + 1;
       document.getElementById('current-q-num').textContent = state.questionIndex + 1;
-      document.getElementById('level-hits').textContent = state.levelHits;
-      document.getElementById('level-misses').textContent = state.levelMisses;
+      updateQuizScoreUI();
       document.getElementById('progress-fill').style.width = `${((state.questionIndex + 1) / levelItems.length) * 100}%`;
       document.getElementById('question-prompt').textContent = mode.prompt;
 
@@ -979,9 +1272,14 @@
 
       if (mode.type === 'image') {
         correctAnswer = item.artist || item.name;
+        const localBase = `imagens/${state.disciplineKey}/${globalIdx + 1}`;
+
         const stage = document.createElement('div');
         stage.className = 'image-stage';
-        stage.innerHTML = `<div class="loader" id="img-loader"></div>`;
+        stage.innerHTML = `
+          <div class="loader" id="img-loader"></div>
+          <button type="button" class="img-tool-btn" onclick="openImageModal('${itemKey}', '${localBase}.jpg')" title="Importar link ou subir imagem">✎ Imagem</button>
+        `;
         if (item.title) {
           stage.innerHTML += `<div class="artwork-caption" id="artwork-caption">${item.title}</div>`;
         }
@@ -989,20 +1287,34 @@
 
         preloadUpcomingImages(levelItems, state.questionIndex + 1);
 
-        const imgUrl = await fetchWikiImage(item.wiki);
+        const imgUrl = await resolveQuizImage(item, itemKey, localBase);
+        if (state.currentItemKey !== itemKey) return;
+
         const loader = document.getElementById('img-loader');
         if (loader) loader.remove();
+
+        const showFallbackBox = () => {
+          const fallback = document.createElement('div');
+          fallback.style.cssText = 'padding:22px;color:#E6E9EE;font-size:14px;text-align:center;line-height:1.5;';
+          fallback.innerHTML = `
+            <div style="font-weight:700;margin-bottom:6px;">${item.title || 'Imagem não carregada'}</div>
+            <div style="font-size:12px;color:#9CA3AF;">Clique em "✎ Imagem" no canto superior para colar um link ou enviar arquivo.</div>
+          `;
+          stage.prepend(fallback);
+        };
 
         if (imgUrl) {
           const img = document.createElement('img');
           img.src = imgUrl;
           img.alt = 'Imagem do Quiz';
+          img.referrerPolicy = 'no-referrer';
           img.onerror = () => {
-            stage.innerHTML = `<div style="padding:20px;color:var(--text-muted);font-size:14px;text-align:center;">${item.title || 'Imagem indisponível'}</div>`;
+            img.remove();
+            showFallbackBox();
           };
           stage.prepend(img);
         } else {
-          stage.innerHTML = `<div style="padding:20px;color:var(--text-muted);font-size:14px;text-align:center;">${item.title || 'Imagem não encontrada'}</div>`;
+          showFallbackBox();
         }
       } else if (mode.type === 'quote') {
         correctAnswer = item.author;
@@ -1036,14 +1348,16 @@
       const caption = document.getElementById('artwork-caption');
       if (caption) caption.classList.add('visible');
 
+      const qScore = getQuizScore();
+
       if (chosen === correct) {
         selectedBtn.classList.add('correct');
         state.levelHits++;
-        progress.totalHits++;
+        qScore.hits++;
       } else {
         selectedBtn.classList.add('wrong');
         state.levelMisses++;
-        progress.totalMisses++;
+        qScore.misses++;
         allBtns.forEach(b => {
           const textSpan = b.querySelector('span:last-child');
           if (textSpan && textSpan.textContent === correct) {
@@ -1052,11 +1366,9 @@
         });
       }
 
-      document.getElementById('level-hits').textContent = state.levelHits;
-      document.getElementById('level-misses').textContent = state.levelMisses;
+      updateQuizScoreUI();
       saveProgress();
 
-      // Avança automaticamente após 1 segundo (1000ms)
       setTimeout(() => {
         const mode = QUIZ_DATA[state.disciplineKey].modes[state.modeKey];
         const start = state.levelIndex * 10;
@@ -1091,7 +1403,7 @@
         'Nível desafiador — tente novamente para fixar.';
 
       document.getElementById('summary-emoji').textContent =
-        state.levelHits >= 8 ? '🏆' : state.levelHits >= 5 ? '📜' : '🕯️';
+        state.levelHits >= 8 ? '🏆' : state.levelHits >= 5 ? '✨' : '🎯';
 
       const nextBtn = document.getElementById('btn-next-level');
       if (state.levelIndex + 1 < totalLevels) {
@@ -1109,8 +1421,61 @@
       startQuiz(state.disciplineKey, state.modeKey, state.levelIndex + 1);
     }
 
-    // Inicializa placar global
-    updateGlobalHeader();
+    // Modal de importação de link ou upload local
+    let editingItemKey = null;
+
+    function openImageModal(itemKey, suggestedPath) {
+      editingItemKey = itemKey;
+      document.getElementById('modal-url-input').value =
+        (progress.customImages[itemKey] && progress.customImages[itemKey].startsWith('http'))
+          ? progress.customImages[itemKey]
+          : '';
+      document.getElementById('modal-file-input').value = '';
+      document.getElementById('modal-item-hint').textContent =
+        `Cole um link direto (http/https), faça upload do dispositivo ou suba no GitHub em "${suggestedPath}".`;
+      document.getElementById('img-modal').classList.remove('hidden');
+    }
+
+    function closeImageModal() {
+      document.getElementById('img-modal').classList.add('hidden');
+      editingItemKey = null;
+    }
+
+    function saveCustomImage() {
+      if (!editingItemKey) return;
+      const urlVal = document.getElementById('modal-url-input').value.trim();
+      const fileInput = document.getElementById('modal-file-input');
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          progress.customImages[editingItemKey] = e.target.result;
+          delete imageCache[editingItemKey];
+          saveProgress();
+          closeImageModal();
+          renderQuestion();
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+        return;
+      }
+
+      if (urlVal) {
+        progress.customImages[editingItemKey] = urlVal;
+        delete imageCache[editingItemKey];
+        saveProgress();
+        closeImageModal();
+        renderQuestion();
+      }
+    }
+
+    function clearCustomImage() {
+      if (!editingItemKey) return;
+      delete progress.customImages[editingItemKey];
+      delete imageCache[editingItemKey];
+      saveProgress();
+      closeImageModal();
+      renderQuestion();
+    }
   </script>
 </body>
 </html>
