@@ -516,7 +516,7 @@
       border-radius: 8px;
     }
 
-    /* EXIBIÇÃO DA IMAGEM SEM MOLDURA PRETA E COM ESCALA AUTOMÁTICA */
+    /* EXIBIÇÃO DA IMAGEM SEM FRAME E SEM CONTORNO */
     .image-wrapper {
       width: 100%;
       max-width: 480px;
@@ -524,27 +524,43 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-    }
-
-    .image-stage {
-      width: 100%;
-      min-height: 160px;
       background: transparent;
       border: none;
       box-shadow: none;
+      padding: 0;
+    }
+
+    .image-stage {
+      width: auto;
+      max-width: 100%;
+      min-height: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
     }
 
+    .image-stage.is-loading {
+      width: 100%;
+      min-height: 160px;
+    }
+
     .image-stage img {
-      border-radius: 14px;
-      box-shadow: 0 8px 22px rgba(30, 33, 38, 0.16);
+      border: none;
+      outline: none;
+      box-shadow: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 0;
       display: block;
       cursor: zoom-in;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-      /* Padrão antes do onload: altura generosa para ampliar retratos de 100px automaticamente */
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      /* Padrão antes do onload: altura generosa para ampliar retratos pequenos automaticamente */
       height: 310px;
       width: auto;
       max-width: 100%;
@@ -566,28 +582,27 @@
 
     .image-stage img:hover {
       transform: scale(1.018);
-      box-shadow: 0 12px 28px rgba(30, 33, 38, 0.24);
     }
 
-    /* NOME DA PINTURA + ESTILO ARTÍSTICO EM ARTES */
+    /* NOME DA PINTURA + ESTILO ARTÍSTICO EM ARTES (SEM QUADRADO/CAIXA AO REDOR) */
     .artwork-title-below {
       margin-top: 14px;
-      padding: 10px 18px;
-      background: var(--gray-light-surface);
-      border: 1.5px solid var(--gray-light-border);
-      border-radius: 12px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
       text-align: center;
       width: 100%;
-      box-shadow: 0 2px 6px rgba(30, 33, 38, 0.06);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .artwork-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--gray-dark-deep);
       line-height: 1.25;
@@ -655,8 +670,12 @@
       max-height: 80vh;
       width: auto;
       height: auto;
-      border-radius: 14px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      border: none;
+      outline: none;
+      box-shadow: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 0;
       object-fit: contain;
     }
 
@@ -864,16 +883,29 @@
       color: #FFFFFF;
     }
 
-    /* RESUMO DO NÍVEL */
+    /* RESUMO DO NÍVEL E PLACAR GERAL */
     .summary-card {
       text-align: center;
       padding: 36px 24px;
       background: var(--gray-light-elevated);
       border: 2px solid var(--gray-light-border);
       border-radius: 22px;
-      max-width: 540px;
+      max-width: 600px;
       margin: 0 auto;
       box-shadow: var(--shadow-shell);
+    }
+
+    .summary-level-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gray-dark-surface);
+      color: var(--gray-light-elevated);
+      margin-bottom: 10px;
     }
 
     .summary-card h2 {
@@ -886,14 +918,15 @@
     .summary-score {
       display: flex;
       justify-content: center;
-      gap: 16px;
-      margin: 24px 0;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 22px 0;
     }
 
     .summary-box {
-      padding: 16px 24px;
+      padding: 16px 22px;
       border-radius: 14px;
-      min-width: 125px;
+      min-width: 132px;
     }
 
     .summary-box.hits {
@@ -908,10 +941,69 @@
       color: var(--sec-mauve-dark);
     }
 
+    .summary-box.accuracy {
+      background: var(--sec-slate-soft);
+      border: 1.5px solid var(--sec-slate);
+      color: var(--gray-dark-surface);
+    }
+
     .summary-box .num {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 800;
       display: block;
+      line-height: 1.15;
+    }
+
+    .overall-summary-section {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--gray-light-border);
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .overall-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--sec-teal-soft);
+      color: var(--sec-teal-dark);
+      border: 1.5px solid var(--sec-teal);
+      margin-bottom: 10px;
+    }
+
+    .overall-summary-section h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      color: var(--gray-dark-deep);
+      margin-bottom: 4px;
+    }
+
+    .overall-levels-breakdown {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .level-breakdown-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--gray-light-surface);
+      border: 1.5px solid var(--gray-light-border);
+      color: var(--gray-dark-surface);
+    }
+
+    .level-breakdown-pill.done {
+      border-color: var(--sec-teal);
+      background: rgba(78, 154, 144, 0.10);
+      color: var(--gray-dark-deep);
     }
 
     .summary-actions {
@@ -1046,23 +1138,51 @@
         <div id="post-answer-container"></div>
       </div>
 
-      <!-- RESUMO DO NÍVEL -->
+      <!-- RESUMO DO NÍVEL E PLACAR GERAL -->
       <div id="quiz-summary-card" class="summary-card hidden">
-        <div style="font-size: 42px; margin-bottom: 10px;" id="summary-emoji">🏆</div>
-        <h2 id="summary-title">Nível Concluído!</h2>
-        <p style="color: var(--gray-dark-muted); font-size: 14px;" id="summary-subtitle"></p>
+        <div style="font-size: 42px; margin-bottom: 8px;" id="summary-emoji">🏆</div>
+        <div><span class="summary-level-badge" id="summary-level-badge">Resultado do Nível 1</span></div>
+        <h2 id="summary-title">Nível 1 Concluído!</h2>
+        <p style="color: var(--gray-dark-muted); font-size: 14.5px; font-weight: 600;" id="summary-subtitle"></p>
+
         <div class="summary-score">
           <div class="summary-box hits">
             <span class="num" id="summary-hits">0</span>
-            <span style="font-size: 12px; font-weight: 700;">ACERTOS</span>
+            <span style="font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px;">ACERTOS NO NÍVEL</span>
           </div>
           <div class="summary-box misses">
             <span class="num" id="summary-misses">0</span>
-            <span style="font-size: 12px; font-weight: 700;">ERROS</span>
+            <span style="font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px;">ERROS NO NÍVEL</span>
           </div>
         </div>
+
+        <!-- PLACAR GERAL AO CONCLUIR TODOS OS NÍVEIS -->
+        <div id="overall-summary-section" class="overall-summary-section hidden">
+          <span class="overall-badge">Placar Geral • Todos os Níveis</span>
+          <h3 id="overall-title">Resultado Final</h3>
+          <p style="color: var(--gray-dark-muted); font-size: 13.5px;" id="overall-subtitle"></p>
+
+          <div class="summary-score" style="margin: 18px 0 12px;">
+            <div class="summary-box hits">
+              <span class="num" id="overall-hits">0</span>
+              <span style="font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px;">TOTAL DE ACERTOS</span>
+            </div>
+            <div class="summary-box misses">
+              <span class="num" id="overall-misses">0</span>
+              <span style="font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px;">TOTAL DE ERROS</span>
+            </div>
+            <div class="summary-box accuracy">
+              <span class="num" id="overall-percent">0%</span>
+              <span style="font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px;">APROVEITAMENTO</span>
+            </div>
+          </div>
+
+          <div class="overall-levels-breakdown" id="overall-levels-breakdown"></div>
+        </div>
+
         <div class="summary-actions">
           <button class="btn-back" onclick="restartLevel()">↻ Refazer Nível</button>
+          <button class="btn-back hidden" id="btn-reset-full-quiz" onclick="resetFullQuiz()">↺ Reiniciar Quiz Completo</button>
           <button class="btn-primary" id="btn-next-level" onclick="nextLevel()">Próximo Nível →</button>
         </div>
       </div>
@@ -1105,10 +1225,11 @@
     };
     */
 
-    // Persistência local apenas de níveis concluídos e placar do quiz atual
+    // Persistência local de níveis concluídos, resultados por nível e placar do quiz atual
     const STORAGE_KEY = 'athenaeum_progress_v3';
-    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"completedLevels":{},"quizScores":{}}');
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"completedLevels":{},"levelResults":{},"quizScores":{}}');
     if (!progress.completedLevels) progress.completedLevels = {};
+    if (!progress.levelResults) progress.levelResults = {};
     if (!progress.quizScores) progress.quizScores = {};
 
     let state = {
@@ -1157,6 +1278,19 @@
       progress.quizScores[qKey] = { hits: 0, misses: 0 };
       saveProgress();
       updateQuizScoreUI();
+    }
+
+    function resetFullQuiz() {
+      const mode = QUIZ_DATA[state.disciplineKey].modes[state.modeKey];
+      const totalLevels = Math.ceil(mode.items.length / 10);
+      for (let i = 0; i < totalLevels; i++) {
+        const lKey = `${state.disciplineKey}_${state.modeKey}_${i}`;
+        delete progress.completedLevels[lKey];
+        delete progress.levelResults[lKey];
+      }
+      progress.quizScores[getQuizKey()] = { hits: 0, misses: 0 };
+      saveProgress();
+      startQuiz(state.disciplineKey, state.modeKey, 0);
     }
 
     function shuffle(array) {
@@ -1526,11 +1660,12 @@
 
         const cachedUrl = imageCache[itemKey];
         if (!cachedUrl) {
+          stage.classList.add('is-loading');
           stage.innerHTML = `<div class="loader" id="img-loader"></div>`;
         }
         wrapper.appendChild(stage);
 
-        // Em Artes, exibe o nome da pintura + estilo artístico logo abaixo dela desde o início
+        // Em Artes, exibe o nome da pintura + estilo artístico logo abaixo dela sem caixa/quadrado ao redor
         if (item.title) {
           const titleCaption = document.createElement('div');
           titleCaption.className = 'artwork-title-below';
@@ -1546,12 +1681,13 @@
         const imgUrl = cachedUrl || await resolveQuizImage(item, itemKey, localBase);
         if (state.currentItemKey !== itemKey) return;
 
+        stage.classList.remove('is-loading');
         const loader = document.getElementById('img-loader');
         if (loader) loader.remove();
 
         const showFallbackBox = () => {
           const fallback = document.createElement('div');
-          fallback.style.cssText = 'padding:18px 22px;background:var(--gray-light-surface);border:1.5px solid var(--gray-light-border);border-radius:12px;color:var(--gray-dark-deep);font-size:14px;text-align:center;line-height:1.5;';
+          fallback.style.cssText = 'padding:18px 22px;color:var(--gray-dark-deep);font-size:14px;text-align:center;line-height:1.5;';
           fallback.innerHTML = `<div style="font-weight:700;">${item.title || item.name || 'Imagem indisponível'}</div>`;
           stage.prepend(fallback);
         };
@@ -1693,32 +1829,90 @@
     }
 
     function finishLevel() {
-      const mode = QUIZ_DATA[state.disciplineKey].modes[state.modeKey];
+      const disc = QUIZ_DATA[state.disciplineKey];
+      const mode = disc.modes[state.modeKey];
       const totalLevels = Math.ceil(mode.items.length / 10);
+      const start = state.levelIndex * 10;
+      const levelItems = mode.items.slice(start, start + 10);
+      const levelTotal = levelItems.length;
       const levelKey = `${state.disciplineKey}_${state.modeKey}_${state.levelIndex}`;
+
       progress.completedLevels[levelKey] = true;
+      progress.levelResults[levelKey] = {
+        hits: state.levelHits,
+        misses: state.levelMisses,
+        total: levelTotal
+      };
       saveProgress();
       renderLevelsBar();
 
       document.getElementById('quiz-active-card').classList.add('hidden');
       document.getElementById('quiz-summary-card').classList.remove('hidden');
 
+      const levelPercent = levelTotal > 0 ? Math.round((state.levelHits / levelTotal) * 100) : 0;
+
+      document.getElementById('summary-level-badge').textContent = `Resultado do Nível ${state.levelIndex + 1}`;
       document.getElementById('summary-hits').textContent = state.levelHits;
       document.getElementById('summary-misses').textContent = state.levelMisses;
       document.getElementById('summary-title').textContent = `Nível ${state.levelIndex + 1} Concluído!`;
       document.getElementById('summary-subtitle').textContent =
-        state.levelHits >= 8 ? 'Desempenho excelente!' :
-        state.levelHits >= 5 ? 'Bom resultado! Continue praticando.' :
-        'Nível desafiador — tente novamente para fixar.';
+        `Você acertou ${state.levelHits} de ${levelTotal} questões neste nível (${levelPercent}% de aproveitamento).`;
 
       document.getElementById('summary-emoji').textContent =
         state.levelHits >= 8 ? '🏆' : state.levelHits >= 5 ? '✨' : '🎯';
 
+      const isLastLevel = state.levelIndex + 1 >= totalLevels;
       const nextBtn = document.getElementById('btn-next-level');
-      if (state.levelIndex + 1 < totalLevels) {
+      const resetFullBtn = document.getElementById('btn-reset-full-quiz');
+      const overallSection = document.getElementById('overall-summary-section');
+
+      if (!isLastLevel) {
         nextBtn.classList.remove('hidden');
+        resetFullBtn.classList.add('hidden');
+        overallSection.classList.add('hidden');
       } else {
         nextBtn.classList.add('hidden');
+        resetFullBtn.classList.remove('hidden');
+        overallSection.classList.remove('hidden');
+
+        // Calcula o Placar Geral consolidado de todos os níveis deste quiz
+        let totalHits = 0;
+        let totalMisses = 0;
+        let answeredQuestions = 0;
+        let completedCount = 0;
+        const breakdownEl = document.getElementById('overall-levels-breakdown');
+        breakdownEl.innerHTML = '';
+
+        for (let i = 0; i < totalLevels; i++) {
+          const lKey = `${state.disciplineKey}_${state.modeKey}_${i}`;
+          const res = progress.levelResults[lKey];
+          const pill = document.createElement('span');
+          if (res) {
+            totalHits += res.hits;
+            totalMisses += res.misses;
+            answeredQuestions += res.total;
+            completedCount++;
+            pill.className = 'level-breakdown-pill done';
+            pill.textContent = `Nível ${i + 1}: ${res.hits}/${res.total}`;
+          } else {
+            pill.className = 'level-breakdown-pill';
+            pill.textContent = `Nível ${i + 1}: —`;
+          }
+          breakdownEl.appendChild(pill);
+        }
+
+        const denom = answeredQuestions > 0 ? answeredQuestions : mode.items.length;
+        const overallPercent = denom > 0 ? Math.round((totalHits / denom) * 100) : 0;
+
+        document.getElementById('overall-title').textContent = `${disc.title} • Placar Geral`;
+        document.getElementById('overall-subtitle').textContent =
+          completedCount === totalLevels
+            ? `Você concluiu todos os ${totalLevels} níveis (${totalHits} acertos de ${mode.items.length} questões).`
+            : `Você concluiu ${completedCount} de ${totalLevels} níveis (${totalHits} acertos de ${answeredQuestions} questões respondidas).`;
+
+        document.getElementById('overall-hits').textContent = totalHits;
+        document.getElementById('overall-misses').textContent = totalMisses;
+        document.getElementById('overall-percent').textContent = `${overallPercent}%`;
       }
     }
 
