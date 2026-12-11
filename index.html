@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3b3f48" />
   <title>Athenaeum — Quiz de Humanidades</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1069,6 +1070,325 @@
     .hidden {
       display: none !important;
     }
+
+    /* =====================================================
+       TEMA DUALSENSE: cinza grafite + cores dos símbolos
+       (triângulo verde, círculo vermelho, X azul, quadrado rosa)
+       ===================================================== */
+    :root {
+      --ps-green: #4fc3a1;
+      --ps-red: #ec5b78;
+      --ps-blue: #5b8def;
+      --ps-pink: #e58fc0;
+      --ps-yellow: #f2c14e;
+      --plastic: linear-gradient(160deg, #d3d7e1 0%, #b4b9c8 100%);
+      --night: #14161b;
+    }
+
+    body {
+      background-color: #3b3f48;
+      background-image: none;
+    }
+
+    /* Símbolos do controle flutuando ao fundo */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.16;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polygon points='30,52 50,16 70,52' stroke='%23939aa9'/><circle cx='160' cy='40' r='19' stroke='%23939aa9'/><path d='M150 150l40 40M190 150l-40 40' stroke='%23939aa9'/><rect x='24' y='150' width='38' height='38' rx='4' stroke='%23939aa9'/></svg>");
+    }
+    @keyframes driftSymbols { to { background-position: 220px 220px; } }
+    main, footer { position: relative; z-index: 1; }
+
+    /* Header grafite com a faixa colorida do logo clássico */
+    header {
+      background: linear-gradient(180deg, #2f333c, #1c1f25);
+      border-bottom: none;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    header::after {
+      content: "";
+      display: block;
+      height: 4px;
+      background: linear-gradient(90deg, var(--ps-red) 0 25%, var(--ps-yellow) 25% 50%, var(--ps-green) 50% 75%, var(--ps-blue) 75% 100%);
+    }
+    .brand-icon {
+      background: var(--plastic);
+      border: none;
+      box-shadow: 0 3px 0 #0e1013, 0 0 0 2px rgba(255, 255, 255, 0.12);
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+    }
+    .brand-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      font-size: 19px;
+    }
+    .ctrl-dot { width: 11px; height: 11px; border: none; box-shadow: 0 0 10px currentColor; }
+    .ctrl-dot.slate { background: var(--ps-blue); color: var(--ps-blue); }
+    .ctrl-dot.teal { background: var(--ps-green); color: var(--ps-green); }
+    .ctrl-dot.mauve { background: var(--ps-pink); color: var(--ps-pink); }
+    .controller-dots::after {
+      content: "";
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--ps-red); box-shadow: 0 0 10px var(--ps-red);
+    }
+    .ctrl-dot { animation: pulseDot 3s ease-in-out infinite; }
+    .ctrl-dot.teal { animation-delay: 0.5s; }
+    .ctrl-dot.mauve { animation-delay: 1s; }
+    @keyframes pulseDot { 50% { transform: scale(1.35); opacity: 0.7; } }
+
+    /* Títulos sobre o fundo escuro */
+    .hero h1 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #F4F6FA;
+    }
+    .hero h1::after {
+      content: "";
+      display: block;
+      width: 120px;
+      height: 5px;
+      margin: 14px auto 0;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--ps-green), var(--ps-blue), var(--ps-pink), var(--ps-red));
+      background-size: 200% 100%;
+      animation: slideHue 5s linear infinite;
+    }
+    @keyframes slideHue { to { background-position: 200% 0; } }
+    .hero p { color: #A4ABBA; }
+
+    /* Cartões das disciplinas: plástico cinza com acento de cor */
+    .discipline-card {
+      --accent: var(--ps-blue);
+      position: relative;
+      overflow: hidden;
+      background: var(--plastic);
+      border: none;
+      box-shadow: 0 10px 0 #7d8393, 0 18px 30px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.22s cubic-bezier(.2, .9, .3, 1.3), box-shadow 0.22s ease;
+      animation: riseIn 0.5s both;
+    }
+    .discipline-card:nth-child(1) { --accent: var(--ps-blue); animation-delay: 0.05s; }
+    .discipline-card:nth-child(2) { --accent: var(--ps-red); animation-delay: 0.12s; }
+    .discipline-card:nth-child(3) { --accent: var(--ps-green); animation-delay: 0.19s; }
+    .discipline-card:nth-child(4) { --accent: var(--ps-pink); animation-delay: 0.26s; }
+    .discipline-card:nth-child(5) { --accent: var(--ps-yellow); animation-delay: 0.33s; }
+    .discipline-card::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 6px;
+      background: var(--accent);
+    }
+    .discipline-card:hover {
+      background: var(--plastic);
+      transform: translateY(-8px) rotate(-0.7deg);
+      box-shadow: 0 14px 0 #7d8393, 0 26px 40px rgba(0, 0, 0, 0.5), 0 0 0 3px var(--accent), 0 0 34px color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+    .discipline-card:active {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 #7d8393, 0 6px 12px rgba(0, 0, 0, 0.4);
+    }
+    .card-symbol-pad {
+      background: #23262d;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent), inset 0 2px 4px rgba(255, 255, 255, 0.08);
+    }
+    .discipline-card:hover .card-symbol-pad { background: #23262d; transform: scale(1.12) rotate(6deg); }
+    .discipline-card h2 { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 25px; letter-spacing: -0.3px; }
+
+    /* Modos de quiz */
+    .mode-card {
+      background: var(--plastic);
+      border: none;
+      box-shadow: 0 6px 0 #7d8393, 0 12px 22px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s cubic-bezier(.2, .9, .3, 1.3), box-shadow 0.2s ease;
+      animation: riseIn 0.45s both;
+    }
+    .mode-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 0 #7d8393, 0 20px 30px rgba(0, 0, 0, 0.45), 0 0 0 3px var(--ps-blue);
+    }
+    .mode-card h3 { font-family: 'Inter', sans-serif; font-weight: 800; }
+
+    /* Arena do quiz */
+    .quiz-box {
+      background: var(--plastic);
+      border: none;
+      box-shadow: 0 10px 0 #7d8393, 0 24px 44px rgba(0, 0, 0, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+      animation: riseIn 0.4s both;
+    }
+    .levels-bar {
+      background: #23262d;
+      border: none;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+    .levels-label { color: #9aa2b2; }
+    .level-btn { background: #363b45; color: #dfe3ea; border-color: #4a505c; }
+    .level-btn:hover { border-color: var(--ps-blue); color: #fff; }
+    .level-btn.active { background: var(--ps-blue); border-color: var(--ps-blue); color: #fff; box-shadow: 0 0 14px rgba(91, 141, 239, 0.7); }
+    .level-btn.completed:not(.active) { border-color: var(--ps-green); color: var(--ps-green); }
+
+    .progress-fill {
+      background: linear-gradient(90deg, var(--ps-green), var(--ps-blue), var(--ps-pink), var(--ps-red));
+      box-shadow: 0 0 12px rgba(91, 141, 239, 0.6);
+      transition: width 0.45s cubic-bezier(.2, .9, .3, 1);
+    }
+    .prompt-tag span { background: #23262d; border-left: 5px solid var(--ps-red); }
+
+    /* Alternativas: letras nas cores dos botões do controle */
+    .option-btn {
+      background: linear-gradient(180deg, #eceef3, #d9dce5);
+      border: none;
+      box-shadow: 0 4px 0 #8b91a1, 0 8px 14px rgba(0, 0, 0, 0.18);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      animation: riseIn 0.35s both;
+    }
+    .option-btn:nth-child(1) { animation-delay: 0.04s; }
+    .option-btn:nth-child(2) { animation-delay: 0.09s; }
+    .option-btn:nth-child(3) { animation-delay: 0.14s; }
+    .option-btn:nth-child(4) { animation-delay: 0.19s; }
+    .option-btn:hover:not(:disabled) {
+      background: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 7px 0 #8b91a1, 0 14px 20px rgba(0, 0, 0, 0.22);
+    }
+    .option-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #8b91a1; }
+    .option-letter { border-radius: 50%; color: #fff; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25); }
+    .option-btn:nth-child(1) .option-letter { background: var(--ps-green); }
+    .option-btn:nth-child(2) .option-letter { background: var(--ps-red); }
+    .option-btn:nth-child(3) .option-letter { background: var(--ps-blue); }
+    .option-btn:nth-child(4) .option-letter { background: var(--ps-pink); }
+
+    .option-btn.correct {
+      background: linear-gradient(180deg, #d9f6ec, #bdebdc) !important;
+      border: none !important;
+      box-shadow: 0 4px 0 #2f9c7c, 0 0 26px rgba(79, 195, 161, 0.75) !important;
+      animation: popCorrect 0.45s both;
+    }
+    .option-btn.correct .option-letter { background: #2f9c7c !important; }
+    .option-btn.wrong {
+      background: linear-gradient(180deg, #fbdde3, #f4bfca) !important;
+      border: none !important;
+      box-shadow: 0 4px 0 #c23d58, 0 0 22px rgba(236, 91, 120, 0.6) !important;
+      animation: shakeWrong 0.45s both;
+    }
+    .option-btn.wrong .option-letter { background: #c23d58 !important; }
+    @keyframes popCorrect { 0% { transform: scale(1); } 45% { transform: scale(1.04); } 100% { transform: scale(1); } }
+    @keyframes shakeWrong { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+
+    /* Cards laterais: estilo touchpad escuro */
+    .side-card {
+      background: linear-gradient(180deg, #2b2f37, #1d2025);
+      color: #e8ebf1;
+      border: none;
+      border-top: 5px solid var(--ps-blue);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.35s cubic-bezier(.2, .9, .3, 1.3);
+    }
+    .side-slot.right .side-card { border-top-color: var(--ps-pink); }
+    .side-card .quote-source-label { color: #9fb4d6; }
+    .side-slot.right .side-card .quote-source-label { color: #eaa6cb; }
+    .side-card strong { color: var(--ps-green); }
+    @keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: none; } }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    /* Botões e resumo */
+    .btn-primary {
+      background: linear-gradient(180deg, #4a7fe0, #3563c2);
+      border: none;
+      color: #fff;
+      box-shadow: 0 4px 0 #24428a, 0 8px 18px rgba(53, 99, 194, 0.45);
+    }
+    .btn-primary:hover { background: linear-gradient(180deg, #5b8def, #3f6fd6); transform: translateY(-2px); }
+    .btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #24428a; }
+    .summary-card { background: var(--plastic); border: none; box-shadow: 0 10px 0 #7d8393, 0 24px 44px rgba(0, 0, 0, 0.5); animation: popIn 0.5s cubic-bezier(.2, .9, .3, 1.3); }
+    .summary-card h2 { font-family: 'Inter', sans-serif; font-weight: 800; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    /* Sem barra superior */
+    header { display: none; }
+
+    /* Símbolos das matérias: apenas contorno cinza, sem caixa */
+    .card-symbol-pad,
+    .discipline-card:hover .card-symbol-pad {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      color: #6b7180;
+    }
+    .card-symbol-pad .subject-icon { width: 60px; height: 60px; }
+    .discipline-card:hover .card-symbol-pad { color: #3f4450; transform: scale(1.1) rotate(4deg); }
+
+    /* ===== Ajuste: paleta sóbria, sem neon, sem brilho ===== */
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(40px, 6vw, 58px);
+      letter-spacing: 0.5px;
+      color: #E9ECF1;
+    }
+    .hero h1::after {
+      width: 64px; height: 2px; border-radius: 0;
+      background: #8d94a3; animation: none;
+    }
+    .hero p { color: #9aa1b0; }
+
+    .discipline-card::before { display: none; }
+    .discipline-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 0 #7d8393, 0 26px 38px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+    }
+    .discipline-card h2 { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 30px; letter-spacing: 0.2px; }
+    .discipline-card:hover .card-symbol-pad { transform: scale(1.08); }
+    .mode-card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 24px; }
+    .mode-card:hover { box-shadow: 0 10px 0 #7d8393, 0 20px 30px rgba(0, 0, 0, 0.45); }
+
+    .level-btn.active { background: #d3d7e1; border-color: #d3d7e1; color: #1E2126; box-shadow: none; }
+    .level-btn:hover { border-color: #aab1c0; }
+    .level-btn.completed:not(.active) { border-color: var(--sec-teal); color: #8cc5bb; }
+    .progress-fill { background: var(--gray-dark-surface); box-shadow: none; }
+    .prompt-tag span { border-left: none; }
+
+    .option-letter,
+    .option-btn:nth-child(n) .option-letter { background: var(--gray-dark-surface); border-radius: 8px; box-shadow: none; }
+    .option-btn.correct {
+      background: rgba(78, 154, 144, 0.22) !important;
+      box-shadow: 0 4px 0 var(--sec-teal-dark) !important;
+      animation: none;
+    }
+    .option-btn.correct .option-letter { background: var(--sec-teal-dark) !important; }
+    .option-btn.wrong {
+      background: rgba(168, 111, 132, 0.22) !important;
+      box-shadow: 0 4px 0 var(--sec-mauve-dark) !important;
+      animation: none;
+    }
+    .option-btn.wrong .option-letter { background: var(--sec-mauve-dark) !important; }
+
+    .side-card { border-top: 4px solid #6b7180; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); }
+    .side-slot.right .side-card { border-top-color: #6b7180; }
+    .side-card .quote-source-label,
+    .side-slot.right .side-card .quote-source-label { color: #a3abbb; }
+    .side-card strong { color: #ffffff; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #3d424c, #2b2f37);
+      color: #ECEFF4;
+      box-shadow: 0 4px 0 #15171b, 0 8px 14px rgba(0, 0, 0, 0.25);
+    }
+    .btn-primary:hover { background: linear-gradient(180deg, #4a505b, #343842); }
+    .btn-primary:active { box-shadow: 0 1px 0 #15171b; }
+    .summary-card h2 { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -1096,28 +1416,28 @@
       </div>
       <div class="disciplines-grid">
         <button type="button" class="discipline-card" onclick="openDiscipline('artes')">
-          <div class="card-symbol-pad">🎨</div>
+          <div class="card-symbol-pad"><svg class="subject-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6C13 6 5 14 5 24s8 18 15 18c3 0 4-2 4-4 0-3 2-4 4-4h6c5 0 9-3 9-8C43 14 34 6 24 6z"/><circle cx="15" cy="23" r="2"/><circle cx="22" cy="14" r="2"/><circle cx="32" cy="15" r="2"/><circle cx="37" cy="24" r="2"/></svg></div>
           <h2>Artes</h2>
         </button>
 
         <button type="button" class="discipline-card" onclick="openDiscipline('historia')">
-          <div class="card-symbol-pad">🏛️</div>
+          <div class="card-symbol-pad"><svg class="subject-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L24 7l18 11z"/><path d="M13 22v14M21 22v14M27 22v14M35 22v14"/><path d="M9 36h30M6 41h36"/></svg></div>
           <h2>História</h2>
         </button>
 
         <button type="button" class="discipline-card" onclick="openDiscipline('literatura')">
-          <div class="card-symbol-pad">📚</div>
+          <div class="card-symbol-pad"><svg class="subject-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-5-3-12-3-18-1v26c6-2 13-2 18 1 5-3 12-3 18-1V11c-6-2-13-2-18 1z"/><path d="M24 12v26"/></svg></div>
           <h2>Literatura</h2>
         </button>
 
         <button type="button" class="discipline-card" onclick="openDiscipline('filosofia')">
-          <div class="card-symbol-pad">🦉</div>
+          <div class="card-symbol-pad"><svg class="subject-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14L10 8l8 3h12l8-3-4 6c4 4 4 16-2 24-4 4-12 4-16 0-6-8-6-20-2-24z"/><circle cx="19" cy="22" r="4"/><circle cx="29" cy="22" r="4"/><path d="M24 27l-2 4h4z"/></svg></div>
           <h2>Filosofia</h2>
         </button>
 
         <!-- ESTRUTURA PREPARADA PARA FUTURA DISCIPLINA: MÚSICA CLÁSSICA
         <button type="button" class="discipline-card" onclick="openDiscipline('musica_classica')">
-          <div class="card-symbol-pad">🎼</div>
+          <div class="card-symbol-pad"><svg class="subject-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 36V12l20-4v24"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/></svg></div>
           <h2>Música Clássica</h2>
         </button>
         -->
