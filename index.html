@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#3b3f48" />
+  <meta name="theme-color" content="#A6A8B4" />
   <title>Athenaeum — Quiz de Humanidades</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1570,6 +1570,67 @@
     .artwork-title-below, .artwork-title { font-family: var(--serif); }
     .stat-pill.hits, .stat-pill.misses { background: none; border: none; }
     .mode-card .mode-badge { font-weight: 400; }
+
+    /* ===== Fundo liso e disciplinas coloridas ===== */
+    body { background-color: #A6A8B4; background-image: none; }
+    body::before { display: none; }
+    .hero h1 { color: var(--ink); }
+    .hero h1::after { background: var(--ink); }
+    .hero p { color: #3a3f49; }
+    footer { color: #3a3f49; }
+
+    .disciplines-grid { gap: 12px 14px; padding: 22px 24px 26px; }
+    .discipline-card,
+    .discipline-card:nth-child(even),
+    .discipline-card:nth-child(odd):not(.running-head) {
+      background: var(--c, var(--paper));
+      border: none;
+      border-radius: 6px;
+      padding: 16px 18px 18px;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+    .discipline-card:nth-child(2) { --c: #E5C7E8; }
+    .discipline-card:nth-child(3) { --c: #CD849F; }
+    .discipline-card:nth-child(4) { --c: #54BFAC; }
+    .discipline-card:nth-child(5) { --c: #7AAEE0; }
+    .discipline-card:hover, .discipline-card:active {
+      background: var(--c, var(--paper));
+      filter: brightness(0.93);
+      transform: translateY(-2px);
+    }
+
+    /* Botão de refazer: estado de confirmação */
+    .btn-reset-quiz.armed {
+      width: auto; padding: 0 14px;
+      background: #2b2f37; border-color: #2b2f37; color: #fff;
+      font-family: 'Inter', sans-serif; font-size: 12px;
+    }
+
+    /* Tela inicial: capa grafite, apenas o NOME de cada disciplina colorido */
+    .disciplines-grid { background: #2b2f37; gap: 0; padding: 22px 30px 26px; }
+    .disciplines-grid .running-head { color: #d9dde6; border-bottom-color: #d9dde6; }
+    .discipline-card,
+    .discipline-card:nth-child(even),
+    .discipline-card:nth-child(odd):not(.running-head),
+    .discipline-card:hover, .discipline-card:active {
+      background: none;
+      filter: none;
+      border-radius: 0;
+      padding: 12px 0 14px;
+      transform: none;
+    }
+    .discipline-card:nth-child(even) { border-right: 1px solid #565c69; padding-right: 28px; }
+    .discipline-card:nth-child(odd):not(.running-head) { padding-left: 28px; }
+    .discipline-card:hover, .discipline-card:active { background: rgba(255, 255, 255, 0.07); }
+    .discipline-card .entry-def { color: #c9cfdb; }
+    .discipline-card:nth-child(2) h2 { color: #E5C7E8; }
+    .discipline-card:nth-child(3) h2 { color: #CD849F; }
+    .discipline-card:nth-child(4) h2 { color: #54BFAC; }
+    .discipline-card:nth-child(5) h2 { color: #7AAEE0; }
+    @media (max-width: 900px) {
+      .discipline-card:nth-child(even) { border-right: none; padding-right: 0; }
+      .discipline-card:nth-child(odd):not(.running-head) { padding-left: 0; }
+    }
   </style>
 </head>
 <body>
@@ -1659,7 +1720,7 @@
           <div class="quiz-score-bar">
             <div class="stat-pill hits" title="Acertos neste quiz">✓ <span id="quiz-hits">0</span></div>
             <div class="stat-pill misses" title="Erros neste quiz">✕ <span id="quiz-misses">0</span></div>
-            <button class="btn-reset-quiz" onclick="resetCurrentQuizScore()" title="Zerar placar deste quiz">↺</button>
+            <button class="btn-reset-quiz" onclick="resetCurrentQuizScore()" title="Refazer este quiz do zero">↺</button>
           </div>
         </div>
 
@@ -1811,14 +1872,33 @@
       document.getElementById('quiz-misses').textContent = sc.misses;
     }
 
+    // Confirmação feita na própria página (o confirm() do navegador é bloqueado em alguns ambientes)
+    let resetArmTimer = null;
+    function disarmResetBtn() {
+      clearTimeout(resetArmTimer);
+      const btn = document.querySelector('.btn-reset-quiz');
+      if (btn) {
+        btn.classList.remove('armed');
+        btn.textContent = '↺';
+        btn.title = 'Refazer este quiz do zero';
+      }
+    }
     function resetCurrentQuizScore() {
-      const qKey = getQuizKey();
-      progress.quizScores[qKey] = { hits: 0, misses: 0 };
-      saveProgress();
-      updateQuizScoreUI();
+      const btn = document.querySelector('.btn-reset-quiz');
+      if (btn && !btn.classList.contains('armed')) {
+        // 1º clique: pede confirmação; 2º clique (em até 4s) refaz o quiz do zero
+        btn.classList.add('armed');
+        btn.textContent = 'Refazer?';
+        btn.title = 'Clique de novo para zerar placar e níveis';
+        clearTimeout(resetArmTimer);
+        resetArmTimer = setTimeout(disarmResetBtn, 4000);
+        return;
+      }
+      resetFullQuiz();
     }
 
     function resetFullQuiz() {
+      disarmResetBtn();
       const mode = QUIZ_DATA[state.disciplineKey].modes[state.modeKey];
       const totalLevels = Math.ceil(mode.items.length / 10);
       for (let i = 0; i < totalLevels; i++) {
